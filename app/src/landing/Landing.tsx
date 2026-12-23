@@ -56,6 +56,8 @@ export function Landing({ go }: { go: (p: string) => void }) {
       <OldMastersPreloader
         skipIntro={seen}
         tone="carmine"
+        durationMs={2200}
+        minLoadMs={1400}
         wordmark="Vaury"
         face="didone"
         brand="V."

@@ -191,7 +191,7 @@ const DEFAULT_ANNOTATIONS = [
   { x: 48, y: 58, label: "1.0000" },
 ]
 
-const UNVEIL_MS = 3000
+const UNVEIL_MS = 1800
 const EXIT_MS = 1250
 
 // #region timeline
