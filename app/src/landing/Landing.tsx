@@ -45,6 +45,9 @@ export function Landing({ go }: { go: (p: string) => void }) {
   const link = (p: string) => (e: React.MouseEvent) => { e.preventDefault(); go(p); };
   const mcpUrl = `${API}/mcp`;
   const cfg = useAsync<any>(() => api('/v1/config', { auth: false }), []);
+  const site = useAsync<any>(() => api('/v1/site', { auth: false }), []);
+  const ca: string = site.data?.tokenCa || TOKEN_CA;
+  const sx = site.data?.xUrl as string | undefined, sg = site.data?.githubUrl as string | undefined;
   const [copied, setCopied] = useState(false);
   const contracts: [string, string, string][] = cfg.data ? [
     ['Treasury+ Factory', cfg.data.factory, 'Creates each treasury and checks the key proof'],
@@ -97,14 +100,15 @@ export function Landing({ go }: { go: (p: string) => void }) {
 
       <div className="vl-seal">
         <span className="k">$VAURY</span>
-        {TOKEN_CA ? (
-          <button type="button" className="ca" onClick={() => { navigator.clipboard?.writeText(TOKEN_CA); setCopied(true); setTimeout(() => setCopied(false), 1500); }} title="Copy contract address">
-            {copied ? 'Copied' : `${TOKEN_CA.slice(0, 6)}…${TOKEN_CA.slice(-4)}`}
+        {ca ? (
+          <button type="button" className="ca" onClick={() => { navigator.clipboard?.writeText(ca); setCopied(true); setTimeout(() => setCopied(false), 1500); }} title="Copy contract address">
+            {copied ? 'Copied' : `${ca.slice(0, 6)}…${ca.slice(-4)}`}
           </button>
         ) : <span className="ca off">CA coming soon</span>}
+        {ca && site.data?.buyUrl && <a className="ca buy" href={site.data.buyUrl} target="_blank" rel="noopener noreferrer">Buy on Pons</a>}
         <span className="sep" aria-hidden="true" />
         <span className="k">Experimental · unaudited</span>
-        <Social />
+        <Social x={sx} github={sg} />
       </div>
 
       <section className="vl-sky" style={{ ['--clouds' as any]: clouds(7), ['--fx' as any]: '72%' }}>
@@ -207,7 +211,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
                 {EXPLORER ? <a className="mono" href={addrUrl(addr) + '?tab=contract'} target="_blank" rel="noreferrer">{addr}</a> : <span className="mono">{addr}</span>}
               </div>
             ))}
-            {!contracts.length && <p className="mute">Loading contract addresses…</p>}
+            {!contracts.length && <p className="mute">{cfg.error ? 'The contracts are being deployed. Addresses appear here once they are live.' : 'Loading contract addresses…'}</p>}
           </div>
           <p className="mute vl-note">Anyone can read these contracts on the explorer. A verified source is not an audit.</p>
         </div>
@@ -242,14 +246,14 @@ export function Landing({ go }: { go: (p: string) => void }) {
           <h2 className="vl-title">Keep the Keys</h2>
           <p style={{ color: "#f1dcc8", maxWidth: '52ch', margin: '0 auto 18px' }}>Give your agent capital without giving it your wallet. Experimental and unaudited: deposits are capped, so start small.</p>
           <div><a className="vl-btn" href="/app" onClick={link('/app')}>Open Treasury+</a><a className="vl-btn ghost" href="/security" onClick={link('/security')}>Security model</a></div>
-          <div style={{ marginTop: 28 }}><Social className="big" /></div>
+          <div style={{ marginTop: 28 }}><Social className="big" x={sx} github={sg} /></div>
         </div>
       </section>
 
       <footer className="vl-foot">
         <span>Vaury · Chain {CHAIN_ID}{CHAIN_ID !== 4663 ? ' (local test chain)' : ''} · Built on the MIT QYRON contracts</span>
         <nav>
-          <Social />
+          <Social x={sx} github={sg} />
           <a href="/app" onClick={link('/app')}>Treasury+</a><a href="/guard" onClick={link('/guard')}>Guard</a><a href="/sentinel" onClick={link('/sentinel')}>Sentinel</a>
           <a href="/radar" onClick={link('/radar')}>Radar</a><a href="/mcp" onClick={link('/mcp')}>MCP</a><a href="/docs" onClick={link('/docs')}>Docs</a><a href="/security" onClick={link('/security')}>Security</a>
         </nav>

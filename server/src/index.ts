@@ -12,6 +12,7 @@ import { getRules, incidents, lock, lockOf, recover, rulesSchema, setGuardHook, 
 import { createKey, keyFromSecret, keysOf, revokeKey, SCOPES } from './keys.ts';
 import { handleMcp, toolList } from './mcp.ts';
 import * as paper from './paper.ts';
+import { getSite, isAdmin, setSite, siteSchema } from './site.ts';
 
 const app = Fastify({ logger: { level: 'warn' }, bodyLimit: 256 * 1024, trustProxy: true });
 await app.register(cors, { origin: config.allowedOrigins, allowedHeaders: ['content-type', 'authorization', 'mcp-protocol-version', 'mcp-session-id'] });
@@ -57,6 +58,19 @@ app.post('/v1/auth/verify', async (req, reply) => {
 });
 app.get('/v1/auth/me', async (req, reply) => { const a = need(req, reply); if (a) return { address: a }; });
 app.post('/v1/auth/logout', async (req) => { signOut(req); return { ok: true }; });
+
+// ---------- site settings
+app.get('/v1/site', async () => getSite());
+app.get('/v1/admin/me', async (req, reply) => { const me = need(req, reply); if (me) return { address: me, admin: isAdmin(me) }; });
+app.put('/v1/admin/site', async (req, reply) => {
+  const me = need(req, reply);
+  if (!me) return;
+  if (!isAdmin(me)) return bad(reply, 403, 'Not an admin wallet.');
+  const b = siteSchema.safeParse(req.body);
+  if (!b.success) return bad(reply, 400, b.error.issues[0]?.message ?? 'Invalid settings.');
+  setSite(me, b.data);
+  return getSite();
+});
 
 // ---------- Radar (public, read-only)
 app.get('/v1/radar/stats', async () => radarStats());

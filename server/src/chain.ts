@@ -1,4 +1,4 @@
-import { createPublicClient, http, getAddress, zeroAddress, type Address, defineChain } from 'viem';
+import { createPublicClient, http, fallback, getAddress, zeroAddress, type Address, defineChain } from 'viem';
 import { config } from './config.ts';
 import { factoryArtifact, treasuryArtifact } from './artifacts.ts';
 
@@ -8,7 +8,8 @@ export const chain = defineChain({
   nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   rpcUrls: { default: { http: [config.rpc] } },
 });
-export const pub = createPublicClient({ chain, transport: http(config.rpc, { retryCount: 2, timeout: 20_000 }) });
+const rpcs = [config.rpc, ...(process.env.RPC_FALLBACKS ?? '').split(',').map((s) => s.trim()).filter(Boolean)];
+export const pub = createPublicClient({ chain, transport: fallback(rpcs.map((u) => http(u, { retryCount: 2, retryDelay: 400, timeout: 20_000 }))) });
 export const TREASURY_ABI = treasuryArtifact().abi;
 export const FACTORY_ABI = factoryArtifact().abi;
 export const NATIVE = zeroAddress;

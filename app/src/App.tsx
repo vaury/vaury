@@ -5,6 +5,7 @@ import { TreasuryPage } from './pages/Treasury.tsx';
 import { GuardPage, McpPage, RadarPage, SentinelPage, TradingPage } from './pages/Gateway.tsx';
 import { Security } from './pages/Static.tsx';
 import { DocsPage } from './pages/Docs.tsx';
+import { AdminPage } from './pages/Admin.tsx';
 import { Landing } from './landing/Landing.tsx';
 import { WalletButton } from './ui.tsx';
 
@@ -25,6 +26,7 @@ export function App() {
       case 'trading': return <TradingPage />;
       case 'security': return <Security />;
       case 'docs': return <DocsPage />;
+      case 'admin': return <AdminPage />;
       default: return null;
     }
   })();

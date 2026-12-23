@@ -11,7 +11,7 @@ const GECKO: Record<Sym, string> = { ETH: 'ethereum', BTC: 'bitcoin', SOL: 'sola
 const SOURCES: ((s: Sym) => Promise<number>)[] = [
   async (s) => Number((await get(`https://api.coinbase.com/v2/prices/${s}-USD/spot`)).data.amount),
   async (s) => Number((await get(`https://api.coingecko.com/api/v3/simple/price?ids=${GECKO[s]}&vs_currencies=usd`))[GECKO[s]].usd),
-  async (s) => Number(Object.values((await get(`https://api.kraken.com/0/public/Ticker?pair=${s === 'BTC' ? 'XBT' : s}USD`)).result as any)[0].c[0]),
+  async (s) => Number((Object.values(((await get(`https://api.kraken.com/0/public/Ticker?pair=${s === 'BTC' ? 'XBT' : s}USD`)) as any).result) as any[])[0].c[0]),
 ];
 async function get(url: string) {
   const r = await fetch(url, { signal: AbortSignal.timeout(5000), headers: { accept: 'application/json' } });

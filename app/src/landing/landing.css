@@ -86,3 +86,6 @@
   .vl-contracts .mono { text-align: left; }
 }
 @media (max-width: 520px) { .vl-steps { grid-template-columns: 1fr; } .vl-steps li { border-right: 0; border-bottom: 1px solid var(--rule); } }
+
+.vl-seal .ca.buy { text-decoration: none; font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
+.vl-seal .ca.buy:hover { background: var(--stone); color: var(--stage); }

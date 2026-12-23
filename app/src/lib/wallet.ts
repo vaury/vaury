@@ -1,8 +1,8 @@
 // Browser wallet connection (EIP-6963 discovery with window.ethereum fallback).
-import { createPublicClient, createWalletClient, custom, getAddress, http, numberToHex, type Address, type EIP1193Provider, type WalletClient } from 'viem';
-import { chain, CHAIN_ID, RPC } from './config.ts';
+import { createPublicClient, createWalletClient, custom, fallback, getAddress, http, numberToHex, type Address, type EIP1193Provider, type WalletClient } from 'viem';
+import { chain, CHAIN_ID, RPC, RPCS } from './config.ts';
 
-export const publicClient = createPublicClient({ chain, transport: http(RPC, { retryCount: 2 }) });
+export const publicClient = createPublicClient({ chain, transport: fallback(RPCS.map((u) => http(u, { retryCount: 2, retryDelay: 400 }))) });
 
 export type Discovered = { name: string; icon?: string; rdns: string; provider: EIP1193Provider };
 const found = new Map<string, Discovered>();
