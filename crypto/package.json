@@ -1,0 +1,38 @@
+{
+  "name": "@qyron/crypto",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "description": "QYRON post-quantum cryptography: ML-DSA-44 (FIPS 204) keys and signatures, withdrawal and Treasury+ authorization encoding, encrypted key backup, EVM verifier key-blob preparation. Experimental, unaudited.",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit",
+    "vectors": "sh scripts/fetch-acvp-vectors.sh",
+    "fixtures": "tsx scripts/gen-fixtures.ts && tsx scripts/gen-vault-fixtures.ts && tsx scripts/gen-treasury-fixtures.ts",
+    "bench": "tsx scripts/bench.ts"
+  },
+  "dependencies": {
+    "@noble/hashes": "2.4.0",
+    "@noble/post-quantum": "0.7.1",
+    "viem": "2.58.10"
+  },
+  "devDependencies": {
+    "@types/node": "20.19.43",
+    "tsx": "4.23.15",
+    "typescript": "7.0.2",
+    "vitest": "4.1.12"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Qyron-Post-Quantum/qyron-crypto"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}
