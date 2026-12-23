@@ -4,3 +4,7 @@ contracts/cache/
 contracts/broadcast/
 crypto/tests/vectors/acvp/*.json
 .env*
+server/node_modules/
+app/node_modules/
+app/dist/
+server/data/
