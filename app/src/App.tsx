@@ -4,10 +4,11 @@ import { tryReconnect } from './lib/wallet.ts';
 import { TreasuryPage } from './pages/Treasury.tsx';
 import { GuardPage, McpPage, RadarPage, SentinelPage, TradingPage } from './pages/Gateway.tsx';
 import { Security } from './pages/Static.tsx';
+import { DocsPage } from './pages/Docs.tsx';
 import { Landing } from './landing/Landing.tsx';
 import { WalletButton } from './ui.tsx';
 
-const NAV: [string, string][] = [['/app', 'Treasury+'], ['/guard', 'Guard'], ['/sentinel', 'Sentinel'], ['/radar', 'Radar'], ['/mcp', 'MCP'], ['/trading', 'Paper trading'], ['/security', 'Security']];
+const NAV: [string, string][] = [['/app', 'Treasury+'], ['/guard', 'Guard'], ['/sentinel', 'Sentinel'], ['/radar', 'Radar'], ['/mcp', 'MCP'], ['/trading', 'Paper trading'], ['/docs', 'Docs'], ['/security', 'Security']];
 
 export function App() {
   const [path, setPath] = useState(location.pathname);
@@ -23,6 +24,7 @@ export function App() {
       case 'mcp': return <McpPage />;
       case 'trading': return <TradingPage />;
       case 'security': return <Security />;
+      case 'docs': return <DocsPage />;
       default: return null;
     }
   })();

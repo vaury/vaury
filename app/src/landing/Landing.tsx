@@ -74,7 +74,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
         brand="V."
         eyebrow="Treasury+ · Robinhood Chain"
         tagline="Your agent spends. You keep the keys."
-        nav={[{ label: 'Treasury+', href: '/app' }, { label: 'Security', href: '/security' }, { label: 'Guard', href: '/guard' }, { label: 'MCP', href: '/mcp' }]}
+        nav={[{ label: 'Treasury+', href: '/app' }, { label: 'Docs', href: '/docs' }, { label: 'Security', href: '/security' }, { label: 'MCP', href: '/mcp' }]}
         labels={['ECDSA', 'ML-DSA-44']}
         asides={[
           { title: 'The treasury', text: 'An ETH treasury you deploy and own. No admin key, no upgrade path, nobody else can move it.' },
@@ -251,7 +251,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
         <nav>
           <Social />
           <a href="/app" onClick={link('/app')}>Treasury+</a><a href="/guard" onClick={link('/guard')}>Guard</a><a href="/sentinel" onClick={link('/sentinel')}>Sentinel</a>
-          <a href="/radar" onClick={link('/radar')}>Radar</a><a href="/mcp" onClick={link('/mcp')}>MCP</a><a href="/security" onClick={link('/security')}>Security</a>
+          <a href="/radar" onClick={link('/radar')}>Radar</a><a href="/mcp" onClick={link('/mcp')}>MCP</a><a href="/docs" onClick={link('/docs')}>Docs</a><a href="/security" onClick={link('/security')}>Security</a>
         </nav>
       </footer>
     </div>

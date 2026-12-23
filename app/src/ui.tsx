@@ -3,7 +3,7 @@ import { formatEther, getAddress, isAddress, type Address } from 'viem';
 import { api, getSession, setSession } from './lib/api.ts';
 import { addrUrl, txUrl } from './lib/config.ts';
 import { connect, currentAccount, disconnect, onWallet, wallets, walletClient } from './lib/wallet.ts';
-import { hasStored, importBackup, isUnlocked, lockAll, onKeys, unlock } from './lib/pq.ts';
+import { downloadBackup, hasStored, importBackup, isUnlocked, lockAll, onKeys, unlock } from './lib/pq.ts';
 
 export const useAccount = () => useSyncExternalStore(onWallet, currentAccount);
 let sessionVersion = 0;
@@ -119,7 +119,8 @@ export function PqKeyPanel({ fp }: { fp: string }) {
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   const [file, setFile] = useState('');
-  if (isUnlocked(fp)) return <div className="row"><span className="pill ok">Post-quantum key unlocked</span><button onClick={lockAll}>Lock</button></div>;
+  const save = () => downloadBackup(fp, `treasury-key-${fp.slice(2, 10)}.json`);
+  if (isUnlocked(fp)) return <div className="row"><span className="pill ok">Post-quantum key unlocked</span><button onClick={lockAll}>Lock</button><button onClick={save} title="Download the encrypted backup file again">Download backup</button></div>;
   const stored = hasStored(fp);
   return (
     <form className="stack" onSubmit={async (e) => {
