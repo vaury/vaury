@@ -3,7 +3,8 @@ import { APP_NAME, CHAIN_ID } from './lib/config.ts';
 import { tryReconnect } from './lib/wallet.ts';
 import { TreasuryPage } from './pages/Treasury.tsx';
 import { GuardPage, McpPage, RadarPage, SentinelPage, TradingPage } from './pages/Gateway.tsx';
-import { Home, Security } from './pages/Static.tsx';
+import { Security } from './pages/Static.tsx';
+import { Landing } from './landing/Landing.tsx';
 import { WalletButton } from './ui.tsx';
 
 const NAV: [string, string][] = [['/app', 'Treasury+'], ['/guard', 'Guard'], ['/sentinel', 'Sentinel'], ['/radar', 'Radar'], ['/mcp', 'MCP'], ['/trading', 'Paper trading'], ['/security', 'Security']];
@@ -22,9 +23,10 @@ export function App() {
       case 'mcp': return <McpPage />;
       case 'trading': return <TradingPage />;
       case 'security': return <Security />;
-      default: return <Home go={go} />;
+      default: return null;
     }
   })();
+  if (!page) return <Landing go={go} />;
   return (
     <>
       <header className="top"><div className="wrap">
