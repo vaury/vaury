@@ -16,3 +16,8 @@ export const chain = defineChain({
 
 export const txUrl = (h: string) => (EXPLORER ? `${EXPLORER}/tx/${h}` : '');
 export const addrUrl = (a: string) => (EXPLORER ? `${EXPLORER}/address/${a}` : '');
+
+export const X_URL = (import.meta.env.VITE_X_URL as string | undefined) ?? '';
+export const GITHUB_URL = (import.meta.env.VITE_GITHUB_URL as string | undefined) ?? '';
+export const TOKEN_CA = (import.meta.env.VITE_TOKEN_CA as string | undefined) ?? '';
+export const ETH_CAP_LABEL = CHAIN_ID === 4663 ? '0.001 ETH' : '1 ETH (local)';

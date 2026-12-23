@@ -43,7 +43,7 @@ async function ownedTreasury(req: FastifyRequest, reply: FastifyReply, addr: str
 
 // ---------- public
 app.get('/health', async () => ({ ok: true, chainId: config.chainId, radar: radarStatus() }));
-app.get('/v1/config', async () => ({ chainId: config.chainId, factory: config.factory, ethCap: config.ethCap.toString(), rpc: config.chainId === 31337 ? config.rpc : undefined, scopes: SCOPES, tools: toolList() }));
+app.get('/v1/config', async () => ({ chainId: config.chainId, factory: config.factory, helper: config.helper, verifier: config.verifier, registry: config.registry, ethCap: config.ethCap.toString(), rpc: config.chainId === 31337 ? config.rpc : undefined, scopes: SCOPES, tools: toolList() }));
 
 app.post('/v1/auth/nonce', async (req, reply) => {
   const b = z.object({ address: z.string().refine(isAddress) }).safeParse(req.body);

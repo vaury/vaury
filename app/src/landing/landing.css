@@ -50,3 +50,39 @@
   .vl-btn.ghost { margin-left: 0; margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) { .vl-btn { transition: none; } }
+
+.vl-seal { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; padding: 16px 20px; background: var(--ink); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--mist); }
+.vl-seal .k { color: var(--stone); }
+.vl-seal .ca { font: 500 13px/1 ui-monospace, "Cascadia Mono", Menlo, monospace; letter-spacing: 0; text-transform: none; color: var(--stone); background: transparent; border: 1px solid var(--rule); padding: 7px 12px; cursor: pointer; }
+.vl-seal .ca.off { cursor: default; color: var(--mist); font-family: "Jost", sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }
+.vl-seal .sep { width: 1px; height: 16px; background: var(--rule); }
+.vl-social { display: inline-flex; gap: 14px; align-items: center; }
+.vl-social a, .vl-social span { color: var(--stone); display: inline-flex; }
+.vl-social a:hover { color: #fff3e2; }
+.vl-social .off { opacity: .4; cursor: not-allowed; }
+.vl-social.big svg { width: 26px; height: 26px; }
+.vl-social.big { gap: 22px; }
+.vl-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; border-top: 1px solid var(--rule); }
+.vl-steps li { padding: 26px 22px 6px; border-right: 1px solid var(--rule); }
+.vl-steps li:last-child { border-right: 0; }
+.vl-steps .n { font-family: "Cinzel", serif; font-size: 30px; color: var(--halo); }
+.vl-steps h3 { font-family: "Cinzel", serif; font-weight: 500; font-size: 19px; letter-spacing: .04em; margin: 10px 0 8px; color: #f8eedc; }
+.vl-steps p { margin: 0; color: #f1dcc8; font-size: .92em; }
+.vl-contracts { display: grid; border-top: 1px solid var(--rule); }
+.vl-contracts .row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 16px; align-items: center; padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.vl-contracts b { display: block; font-family: "Cinzel", serif; font-weight: 500; letter-spacing: .04em; color: #f8eedc; }
+.vl-contracts span { color: var(--mist); font-size: .9em; }
+.vl-contracts .mono { font: 13px ui-monospace, "Cascadia Mono", Menlo, monospace; color: #fbe9d6; word-break: break-all; text-align: right; }
+.vl-note { margin: 0; color: var(--mist); font-size: .9em; }
+.vl-facts { display: grid; grid-template-columns: max-content 1fr; gap: 12px 28px; margin: 0; }
+.vl-facts dt { font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: .2em; text-transform: uppercase; color: var(--mist); padding-top: 4px; }
+.vl-facts dd { margin: 0; color: #f8eedc; font-size: 1.1em; }
+.vl-sub { font-family: "Cinzel", serif; font-weight: 500; font-size: 22px; letter-spacing: .05em; margin: 0 0 18px; color: #f8eedc; }
+.vl-list.small li { font-size: .92em; }
+@media (max-width: 860px) {
+  .vl-steps { grid-template-columns: 1fr 1fr; }
+  .vl-steps li:nth-child(2) { border-right: 0; }
+  .vl-contracts .row { grid-template-columns: 1fr; }
+  .vl-contracts .mono { text-align: left; }
+}
+@media (max-width: 520px) { .vl-steps { grid-template-columns: 1fr; } .vl-steps li { border-right: 0; border-bottom: 1px solid var(--rule); } }

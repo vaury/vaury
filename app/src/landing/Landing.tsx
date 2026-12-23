@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
 import { OldMastersPreloader } from './OldMasters.tsx';
-import { API, CHAIN_ID } from '../lib/config.ts';
+import { API, CHAIN_ID, EXPLORER, TOKEN_CA, ETH_CAP_LABEL, addrUrl } from '../lib/config.ts';
+import { api } from '../lib/api.ts';
+import { useAsync } from '../ui.tsx';
+import { Social } from './Social.tsx';
 import './landing.css';
 
 const S = '/statues/';
@@ -41,6 +44,14 @@ export function Landing({ go }: { go: (p: string) => void }) {
   }, [ready]);
   const link = (p: string) => (e: React.MouseEvent) => { e.preventDefault(); go(p); };
   const mcpUrl = `${API}/mcp`;
+  const cfg = useAsync<any>(() => api('/v1/config', { auth: false }), []);
+  const [copied, setCopied] = useState(false);
+  const contracts: [string, string, string][] = cfg.data ? [
+    ['Treasury+ Factory', cfg.data.factory, 'Creates each treasury and checks the key proof'],
+    ['ML-DSA-44 Verifier', cfg.data.verifier, 'Checks the post-quantum signature on chain'],
+    ['Key Registry', cfg.data.registry, 'Stores each public key once, by its fingerprint'],
+    ['Keccak Helper', cfg.data.helper, 'Pinned hashing core the verifier uses'],
+  ] : [];
   return (
     <div className="vl">
       <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
@@ -84,6 +95,18 @@ export function Landing({ go }: { go: (p: string) => void }) {
         height="100svh"
       />
 
+      <div className="vl-seal">
+        <span className="k">$VAURY</span>
+        {TOKEN_CA ? (
+          <button type="button" className="ca" onClick={() => { navigator.clipboard?.writeText(TOKEN_CA); setCopied(true); setTimeout(() => setCopied(false), 1500); }} title="Copy contract address">
+            {copied ? 'Copied' : `${TOKEN_CA.slice(0, 6)}…${TOKEN_CA.slice(-4)}`}
+          </button>
+        ) : <span className="ca off">CA coming soon</span>}
+        <span className="sep" aria-hidden="true" />
+        <span className="k">Experimental · unaudited</span>
+        <Social />
+      </div>
+
       <section className="vl-sky" style={{ ['--clouds' as any]: clouds(7), ['--fx' as any]: '72%' }}>
         <div className="vl-sec vl-split">
           <div className="vl-copy">
@@ -125,6 +148,18 @@ export function Landing({ go }: { go: (p: string) => void }) {
         </div>
       </section>
 
+      <section className="vl-sky" style={{ ['--clouds' as any]: clouds(37), ['--fx' as any]: '50%' }}>
+        <div className="vl-sec">
+          <div><h2 className="vl-title">From Capital to Permission</h2><Orn /></div>
+          <ol className="vl-steps">
+            <li><span className="n">I</span><h3>Create your treasury</h3><p>Connect your wallet. A post-quantum key is made in your browser and saved as an encrypted backup you download.</p></li>
+            <li><span className="n">II</span><h3>Deposit capital</h3><p>Native ETH only, up to the deposit cap of {ETH_CAP_LABEL} per treasury.</p></li>
+            <li><span className="n">III</span><h3>Authorize an agent</h3><p>Sign its limits with both keys: per transaction, per period, lifetime, recipients and expiry.</p></li>
+            <li><span className="n">IV</span><h3>Monitor and manage</h3><p>Watch activity, revoke the allowance, freeze spending or withdraw with both signatures.</p></li>
+          </ol>
+        </div>
+      </section>
+
       <section className="vl-sky" style={{ ['--clouds' as any]: clouds(43), ['--fx' as any]: '75%' }}>
         <div className="vl-sec vl-split">
           <div className="vl-copy">
@@ -134,6 +169,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
               <li><Star /><span><b>Guard</b> simulates a planned spend on chain and applies your policy before the agent sends it.</span></li>
               <li><Star /><span><b>Sentinel</b> watches every treasury event, flags spends that skipped Guard and holds an emergency stop.</span></li>
               <li><Star /><span><b>Radar</b> shows the public activity of every treasury the factory made.</span></li>
+              <li><Star /><span><b>Paper trading</b> lets you and your agent practise at live prices. Simulated only: no order reaches an exchange.</span></li>
             </ul>
             <p className="mute" style={{ marginTop: 18 }}>These run off chain and are advisory. Only the contract limits bind an agent; to stop it on chain, freeze the treasury.</p>
           </div>
@@ -161,17 +197,59 @@ export function Landing({ go }: { go: (p: string) => void }) {
         </div>
       </section>
 
+      <section className="vl-sky" style={{ ['--clouds' as any]: clouds(61), ['--fx' as any]: '60%' }}>
+        <div className="vl-sec">
+          <div><h2 className="vl-title">Verify It On Chain</h2><Orn /></div>
+          <div className="vl-contracts">
+            {contracts.map(([name, addr, what]) => (
+              <div key={name} className="row">
+                <div><b>{name}</b><span>{what}</span></div>
+                {EXPLORER ? <a className="mono" href={addrUrl(addr) + '?tab=contract'} target="_blank" rel="noreferrer">{addr}</a> : <span className="mono">{addr}</span>}
+              </div>
+            ))}
+            {!contracts.length && <p className="mute">Loading contract addresses…</p>}
+          </div>
+          <p className="mute vl-note">Anyone can read these contracts on the explorer. A verified source is not an audit.</p>
+        </div>
+      </section>
+
+      <section className="vl-sky" style={{ ['--clouds' as any]: clouds(67), ['--fx' as any]: '40%' }}>
+        <div className="vl-sec vl-split">
+          <div className="vl-copy">
+            <h2 className="vl-title">Live on Robinhood Chain</h2>
+            <Orn />
+            <dl className="vl-facts">
+              <dt>Network</dt><dd>{CHAIN_ID === 4663 ? 'Robinhood Chain mainnet' : 'Local test chain'}</dd>
+              <dt>Chain ID</dt><dd>{CHAIN_ID}</dd>
+              <dt>Asset</dt><dd>Native ETH</dd>
+              <dt>Deposit cap</dt><dd>{ETH_CAP_LABEL} per treasury</dd>
+            </dl>
+          </div>
+          <div className="vl-copy">
+            <h3 className="vl-sub">Before you deposit</h3>
+            <ul className="vl-list small">
+              <li><Star /><span>The contracts, the ML-DSA-44 verifier and the post-quantum library have not been independently audited.</span></li>
+              <li><Star /><span>Losing either owner key, your wallet or the key backup and its password, can lock the funds for good.</span></li>
+              <li><Star /><span>An agent key can spend inside its allowance until it is revoked, frozen or expires. Freezing is a manual on-chain action.</span></li>
+              <li><Star /><span>The contracts cannot be changed. A defect cannot be patched in place. Use only amounts you can afford to lose.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
       <section className="vl-sky" style={{ ['--clouds' as any]: clouds(71), ['--fx' as any]: '50%' }}>
         <div className="vl-sec vl-end">
           <h2 className="vl-title">Keep the Keys</h2>
           <p style={{ color: "#f1dcc8", maxWidth: '52ch', margin: '0 auto 18px' }}>Give your agent capital without giving it your wallet. Experimental and unaudited: deposits are capped, so start small.</p>
           <div><a className="vl-btn" href="/app" onClick={link('/app')}>Open Treasury+</a><a className="vl-btn ghost" href="/security" onClick={link('/security')}>Security model</a></div>
+          <div style={{ marginTop: 28 }}><Social className="big" /></div>
         </div>
       </section>
 
       <footer className="vl-foot">
         <span>Vaury · Chain {CHAIN_ID}{CHAIN_ID !== 4663 ? ' (local test chain)' : ''} · Built on the MIT QYRON contracts</span>
         <nav>
+          <Social />
           <a href="/app" onClick={link('/app')}>Treasury+</a><a href="/guard" onClick={link('/guard')}>Guard</a><a href="/sentinel" onClick={link('/sentinel')}>Sentinel</a>
           <a href="/radar" onClick={link('/radar')}>Radar</a><a href="/mcp" onClick={link('/mcp')}>MCP</a><a href="/security" onClick={link('/security')}>Security</a>
         </nav>
