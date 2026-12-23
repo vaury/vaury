@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { OldMastersPreloader } from './OldMasters.tsx';
 import { API, CHAIN_ID } from '../lib/config.ts';
 import './landing.css';
@@ -18,6 +18,27 @@ const Star = () => <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C12
 
 export function Landing({ go }: { go: (p: string) => void }) {
   const seen = useMemo(() => { const v = sessionStorage.getItem('vaury.intro'); sessionStorage.setItem('vaury.intro', '1'); return !!v; }, []);
+  const [ready, setReady] = useState(seen);
+  // Lock the page while the intro plays; it unlocks when the preloader reports the landing is up.
+  useEffect(() => {
+    if (ready) return;
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    scrollTo(0, 0);
+    const html = document.documentElement, body = document.body;
+    const prev = [html.style.overflow, body.style.overflow, body.style.touchAction];
+    html.style.overflow = 'hidden'; body.style.overflow = 'hidden'; body.style.touchAction = 'none';
+    const block = (e: Event) => e.preventDefault();
+    const keys = (e: KeyboardEvent) => { if ([' ', 'PageDown', 'PageUp', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) e.preventDefault(); };
+    addEventListener('wheel', block, { passive: false });
+    addEventListener('touchmove', block, { passive: false });
+    addEventListener('keydown', keys);
+    const failsafe = setTimeout(() => setReady(true), 15000);
+    return () => {
+      [html.style.overflow, body.style.overflow, body.style.touchAction] = prev;
+      removeEventListener('wheel', block); removeEventListener('touchmove', block); removeEventListener('keydown', keys);
+      clearTimeout(failsafe);
+    };
+  }, [ready]);
   const link = (p: string) => (e: React.MouseEvent) => { e.preventDefault(); go(p); };
   const mcpUrl = `${API}/mcp`;
   return (
@@ -51,6 +72,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
         loadingLabel="Sealing"
         cta={{ label: 'Open Treasury+', href: '/app' }}
         onEnter={() => go('/app')}
+        onLoaded={() => setReady(true)}
         figures={[
           { src: S + 'apollo.webp', alt: 'The Apollo Belvedere', x: 57, y: 100, h: 84, depth: 1 },
           { src: S + 'hercules.webp', alt: 'A marble Hercules', x: 23, y: 103, h: 90, depth: 1.25 },
