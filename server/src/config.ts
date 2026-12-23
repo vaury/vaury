@@ -19,5 +19,5 @@ export const config = {
   radarIntervalMs: Number(process.env.RADAR_INTERVAL_MS ?? 5000),
   radarMaxRange: BigInt(process.env.RADAR_MAX_RANGE ?? 5000),
   telegramToken: process.env.TELEGRAM_BOT_TOKEN ?? '',
-  appName: process.env.APP_NAME ?? 'Project 9',
+  appName: process.env.APP_NAME ?? 'VAURY',
 };

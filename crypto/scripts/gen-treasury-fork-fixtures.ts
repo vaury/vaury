@@ -31,5 +31,5 @@ const out = {
   allowance: { structHash: treasuryStructHash(allowance), sig: sign(encodeTreasuryPqMessage(allowance)) },
   withdraw: { structHash: treasuryStructHash(withdraw), sig: sign(encodeTreasuryPqMessage(withdraw)) },
 };
-writeFileSync(new URL('../../qyron-contracts/test/fixtures/treasury.4663.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
+writeFileSync(new URL('../../contracts/test/fixtures/treasury.4663.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
 console.log('wrote contracts/test/fixtures/treasury.4663.json');

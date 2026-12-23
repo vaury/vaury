@@ -5,7 +5,7 @@ import { keyPairFromSeed, publicKeyFingerprint, type PqKeyPair } from './keys.js
 import { ALGORITHM, SEED_BYTES } from './params.js';
 
 /** Normative spec: docs/KEY_BACKUP_FORMAT.md */
-export const BACKUP_FORMAT = 'qyron-pq-key-backup';
+export const BACKUP_FORMAT = 'vaury-pq-key-backup';
 export const BACKUP_VERSION = 1;
 export const KEY_FORMAT = 'fips204-keygen-seed';
 
@@ -91,7 +91,7 @@ export function parseKeyBackup(input: string | unknown): KeyBackupV1 {
     x && typeof x === 'object' && !Array.isArray(x) && Object.keys(x).sort().join() === [...want].sort().join();
   if (!keys(o, ['format', 'version', 'algorithm', 'keyFormat', 'publicKeyFingerprint', 'kdf', 'cipher', 'ciphertext']))
     fail('BACKUP_MALFORMED', 'unexpected top-level fields');
-  if (o.format !== BACKUP_FORMAT) fail('BACKUP_MALFORMED', 'not a QYRON key backup');
+  if (o.format !== BACKUP_FORMAT) fail('BACKUP_MALFORMED', 'not a VAURY key backup');
   if (o.version !== BACKUP_VERSION) fail('UNSUPPORTED_VERSION', `unsupported backup version ${String(o.version)}`);
   if (o.algorithm !== ALGORITHM) fail('UNSUPPORTED_ALGORITHM', `unsupported algorithm ${String(o.algorithm)}`);
   if (o.keyFormat !== KEY_FORMAT) fail('UNSUPPORTED_ALGORITHM', `unsupported key format ${String(o.keyFormat)}`);

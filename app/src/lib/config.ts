@@ -3,7 +3,7 @@ import { defineChain } from 'viem';
 export const API = (import.meta.env.VITE_API_URL as string | undefined) ?? 'http://127.0.0.1:8590';
 export const CHAIN_ID = Number(import.meta.env.VITE_CHAIN_ID ?? 31337);
 export const RPC = (import.meta.env.VITE_RPC_URL as string | undefined) ?? 'http://127.0.0.1:8546';
-export const APP_NAME = (import.meta.env.VITE_APP_NAME as string | undefined) ?? 'Project 9';
+export const APP_NAME = (import.meta.env.VITE_APP_NAME as string | undefined) ?? 'VAURY';
 export const EXPLORER = CHAIN_ID === 4663 ? 'https://robinhoodchain.blockscout.com' : '';
 
 export const chain = defineChain({

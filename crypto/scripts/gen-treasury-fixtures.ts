@@ -76,5 +76,5 @@ const out = {
     chainId: CHAIN_ID, vault: T0, asset: zeroAddress, recipient: R1, amount: parseEther('1'), nonce: 0n, deadline: DEADLINE,
   })),
 };
-writeFileSync(new URL('../../qyron-contracts/test/fixtures/treasury.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
+writeFileSync(new URL('../../contracts/test/fixtures/treasury.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
 console.log('treasury fixtures:', Object.keys(out).length, 'entries; T0', T0);

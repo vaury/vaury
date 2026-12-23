@@ -7,7 +7,7 @@ import {
   withdrawalEip712Digest, type WithdrawalIntent,
 } from '../src/index.js';
 
-const out = new URL('../../qyron-contracts/test/fixtures/', import.meta.url);
+const out = new URL('../../contracts/test/fixtures/', import.meta.url);
 const acvp = new URL('../tests/vectors/acvp/', import.meta.url);
 mkdirSync(out, { recursive: true });
 const load = (f: string) => JSON.parse(readFileSync(new URL(f, acvp), 'utf8')).testGroups.filter((g: any) => g.parameterSet === 'ML-DSA-44');

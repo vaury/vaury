@@ -3,17 +3,17 @@ pragma solidity 0.8.30;
 
 /// @title QyronTreasuryAuth — QYRON Treasury+ owner authorization v2
 /// @notice Every owner operation that moves value or expands authority needs BOTH:
-///         - ECDSA (owner EOA) over the EIP-712 digest: domain {name "QYRON Quantum Treasury+", version "2",
+///         - ECDSA (owner EOA) over the EIP-712 digest: domain {name "VAURY Treasury+", version "2",
 ///           chainId, verifyingContract = treasury}, struct = the operation below;
 ///         - ML-DSA-44 over pqMessage(): six static ABI words (192 bytes):
-///           tag "QYRON.TreasuryPlus.PQAuth", version 2, operation, chainId, treasury, EIP-712 structHash.
+///           tag "VAURY.TreasuryPlus.PQAuth", version 2, operation, chainId, treasury, EIP-712 structHash.
 ///         The struct hash carries the operation code, every parameter, the owner nonce and the deadline.
 ///         Disjointness:
 ///         - v1 uses a different PQ tag and 320/256-byte messages, and a different EIP-712 name and version.
 ///         - The v2 registration message is 256 bytes with operation OP_REGISTER_KEY.
 ///         TypeScript mirror: packages/crypto/src/treasuryAuth.ts. Parity: contracts/test/v2/TreasuryAuth.t.sol.
 library QyronTreasuryAuth {
-    bytes32 internal constant PQ_TAG = "QYRON.TreasuryPlus.PQAuth";
+    bytes32 internal constant PQ_TAG = "VAURY.TreasuryPlus.PQAuth";
     uint256 internal constant AUTH_VERSION = 2;
 
     uint8 internal constant OP_WITHDRAW = 1;
@@ -25,7 +25,7 @@ library QyronTreasuryAuth {
 
     bytes32 internal constant EIP712_DOMAIN_TYPEHASH =
         keccak256("EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)");
-    bytes32 internal constant NAME_HASH = keccak256("QYRON Quantum Treasury+");
+    bytes32 internal constant NAME_HASH = keccak256("VAURY Treasury+");
     bytes32 internal constant VERSION_HASH = keccak256("2");
 
     bytes32 internal constant WITHDRAW_TYPEHASH = keccak256(

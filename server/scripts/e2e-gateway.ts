@@ -93,9 +93,9 @@ await api(`/v1/guard/${T}/policy`, { method: 'PUT', body: {}, auth: ownerS });
 // --- keys + MCP
 expect((await api('/v1/keys', { body: { treasury: T, allowanceId: 0, label: 'x', scopes: ['read'] }, auth: agentS })).status === 403, 'non-owner cannot create a key');
 const k = (await api('/v1/keys', { body: { treasury: T, allowanceId: 0, label: 'trading bot', scopes: ['read', 'guard', 'prepare', 'paper'] }, auth: ownerS })).json;
-expect(/^p9_/.test(k.secret), 'owner created a scoped API key');
+expect(/^vry_/.test(k.secret), 'owner created a scoped API key');
 const kRead = (await api('/v1/keys', { body: { treasury: T, allowanceId: 0, label: 'read only', scopes: ['read'] }, auth: ownerS })).json;
-expect((await mcp('p9_000000000000_' + 'a'.repeat(32), 'tools/list'))?.error?.code === -32001, 'MCP refuses a bad key');
+expect((await mcp('vry_000000000000_' + 'a'.repeat(32), 'tools/list'))?.error?.code === -32001, 'MCP refuses a bad key');
 const init = await mcp(k.secret, 'initialize', { protocolVersion: '2025-06-18', capabilities: {}, clientInfo: { name: 'e2e', version: '1' } });
 expect(init.result?.protocolVersion === '2025-06-18', 'MCP initialize');
 const tools = (await mcp(k.secret, 'tools/list')).result.tools.map((t: any) => t.name);

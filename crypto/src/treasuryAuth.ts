@@ -6,15 +6,15 @@ import { signMessage } from './signatures.js';
 /**
  * QYRON Treasury+ owner authorization v2. Solidity mirror: contracts/src/v2/QyronTreasuryAuth.sol
  * (parity: contracts/test/v2/TreasuryAuth.t.sol, fixtures from scripts/gen-treasury-fixtures.ts).
- * The ECDSA half signs EIP-712 (domain "QYRON Quantum Treasury+" / "2").
+ * The ECDSA half signs EIP-712 (domain "VAURY Treasury+" / "2").
  * The ML-DSA-44 half signs 192 bytes: tag, version, operation, chainId, treasury, EIP-712 structHash.
  */
-export const TREASURY_PQ_TAG: Hex = stringToHex('QYRON.TreasuryPlus.PQAuth', { size: 32 });
+export const TREASURY_PQ_TAG: Hex = stringToHex('VAURY.TreasuryPlus.PQAuth', { size: 32 });
 export const TREASURY_AUTH_VERSION = 2n;
 export const TREASURY_PQ_MESSAGE_BYTES = 192;
 export const TREASURY_MAX_RECIPIENTS = 8;
 export const TREASURY_OP = { withdraw: 1, setAllowance: 2, setGuardian: 3, addAsset: 4, unfreeze: 5, registerKey: 16 } as const;
-export const TREASURY_EIP712_NAME = 'QYRON Quantum Treasury+';
+export const TREASURY_EIP712_NAME = 'VAURY Treasury+';
 export const TREASURY_EIP712_VERSION = '2';
 
 export const TREASURY_EIP712_TYPES = {

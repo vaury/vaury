@@ -31,9 +31,9 @@ contract TreasuryAuthTest is TreasuryBase {
             Auth.WITHDRAW_TYPEHASH,
             keccak256("Withdraw(uint8 operation,address asset,address recipient,uint256 amount,uint256 nonce,uint256 deadline)")
         );
-        assertEq(Auth.NAME_HASH, keccak256("QYRON Quantum Treasury+"));
+        assertEq(Auth.NAME_HASH, keccak256("VAURY Treasury+"));
         assertEq(Auth.VERSION_HASH, keccak256("2"));
-        assertEq(Auth.PQ_TAG, bytes32("QYRON.TreasuryPlus.PQAuth"));
+        assertEq(Auth.PQ_TAG, bytes32("VAURY.TreasuryPlus.PQAuth"));
     }
 
     function test_registration_message_matches_signed_pop() public view {
@@ -46,6 +46,6 @@ contract TreasuryAuthTest is TreasuryBase {
         // Different lengths (192 vs 256 vs v1 320) and different tags keep every message family disjoint.
         bytes memory op = t0.authPqMessage(Auth.OP_WITHDRAW, Auth.hash(_wd(".wdEth0")));
         assertEq(op.length, 192);
-        assertTrue(bytes32("QYRON.TreasuryPlus.PQAuth") != bytes32("QYRON.QuantumVault.PQAuth"));
+        assertTrue(bytes32("VAURY.TreasuryPlus.PQAuth") != bytes32("QYRON.QuantumVault.PQAuth"));
     }
 }

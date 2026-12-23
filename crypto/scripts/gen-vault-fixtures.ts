@@ -75,5 +75,5 @@ const out = {
     v0EthSmall: pq(keyA.seed, w(V0, { amount: SMALL })), // alpha V0 intent, replayed on P1 (same owner + key)
   },
 };
-writeFileSync(new URL('../../qyron-contracts/test/fixtures/vault.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
+writeFileSync(new URL('../../contracts/test/fixtures/vault.json', import.meta.url), JSON.stringify(out, null, 1) + '\n');
 console.log('vault fixtures:', Object.keys(out).length, 'entries; V0', V0);
