@@ -4,10 +4,6 @@ import { API, CHAIN_ID } from '../lib/config.ts';
 import './landing.css';
 
 const S = '/statues/';
-const PALETTE = {
-  stage: '#0b0c0f', ground: '#020203', text: '#ecebe7', muted: '#9aa1aa', accent: '#bcd3ff',
-  word: '#f4f3ef', rule: '#3b414a', glow: '#d6e4ff', highlight: '#ffffff',
-};
 
 // Smoky cloud textures (generated grayscale noise, see public/statues/clouds-*.webp).
 const clouds = (n: number) => `url(/statues/clouds-${(n % 3) + 1}.webp)`;
@@ -26,11 +22,19 @@ export function Landing({ go }: { go: (p: string) => void }) {
   const mcpUrl = `${API}/mcp`;
   return (
     <div className="vl">
+      <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">
+        <filter id="vl-duo" colorInterpolationFilters="sRGB">
+          <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0" />
+          <feComponentTransfer>
+            <feFuncR type="table" tableValues="0.102 0.941" />
+            <feFuncG type="table" tableValues="0.027 0.690" />
+            <feFuncB type="table" tableValues="0.024 0.561" />
+          </feComponentTransfer>
+        </filter>
+      </svg>
       <OldMastersPreloader
         skipIntro={seen}
-        tone="noir"
-        palette={PALETTE}
-        duotone
+        tone="carmine"
         wordmark="Vaury"
         face="didone"
         brand="V."
@@ -136,7 +140,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
       <section className="vl-sky" style={{ ['--clouds' as any]: clouds(71), ['--fx' as any]: '50%' }}>
         <div className="vl-sec vl-end">
           <h2 className="vl-title">Keep the Keys</h2>
-          <p style={{ color: '#cfd0cf', maxWidth: '52ch', margin: '0 auto 18px' }}>Give your agent capital without giving it your wallet. Experimental and unaudited: deposits are capped, so start small.</p>
+          <p style={{ color: "#f1dcc8", maxWidth: '52ch', margin: '0 auto 18px' }}>Give your agent capital without giving it your wallet. Experimental and unaudited: deposits are capped, so start small.</p>
           <div><a className="vl-btn" href="/app" onClick={link('/app')}>Open Treasury+</a><a className="vl-btn ghost" href="/security" onClick={link('/security')}>Security model</a></div>
         </div>
       </section>
