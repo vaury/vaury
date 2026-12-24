@@ -45,7 +45,7 @@ export function DocsPage() {
         <Sec id="quickstart" title="Quick start">
           <ol>
             <li>Open <a href="/app">Treasury+</a> and connect your wallet.</li>
-            <li>Press <b>Create treasury</b>. Choose a backup password (12+ characters), download the encrypted key file, then confirm one transaction.</li>
+            <li>Press <b>Create treasury</b>. Choose a backup password (8+ characters, mix letters, numbers and symbols), download the encrypted key file, then confirm one transaction.</li>
             <li>Deposit ETH from the owner wallet. The cap is {ETH_CAP_LABEL} per treasury.</li>
             <li>Under <b>Allowances</b>, enter your agent's wallet address, its limits and 1 to 8 recipients, then sign with your wallet. The post-quantum key signs in the tab.</li>
             <li>Give your agent an <a href="/mcp">MCP key</a>, or let it call <code>agentSpend</code> directly.</li>

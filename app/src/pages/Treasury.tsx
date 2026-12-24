@@ -57,7 +57,7 @@ function CreateWizard({ cfg, onClose, onDone }: { cfg: Cfg; onClose: () => void;
           setBusy(true); setMsg({ kind: 'info', text: 'Encrypting your key. This takes a few seconds…' });
           try { const r = await encryptAndStore(kp, pw); setFp(r.fp); setStep(2); setMsg(null); } catch (e2) { setMsg({ kind: 'bad', text: (e2 as Error).message }); } finally { setBusy(false); }
         }}>
-          <p className="small">Step 1 of 3. A new post-quantum key (ML-DSA-44) was made in this tab. Choose a password to encrypt it. The key never leaves your device.</p>
+          <p className="small">Step 1 of 3. A new post-quantum key (ML-DSA-44) was made in this tab. Choose a password (8+ characters, mix letters, numbers and symbols) to encrypt it. The key never leaves your device.</p>
           <div><label htmlFor="pw">Backup password</label><input id="pw" type="password" value={pw} onChange={(e) => setPw(e.target.value)} autoComplete="new-password" /></div>
           <div><label htmlFor="pw2">Repeat password</label><input id="pw2" type="password" value={pw2} onChange={(e) => setPw2(e.target.value)} autoComplete="new-password" /></div>
           <Status msg={msg} />

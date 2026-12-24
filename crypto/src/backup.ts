@@ -14,7 +14,7 @@ export interface KdfParams { memoryKiB: number; iterations: number; parallelism:
 export const DEFAULT_KDF: KdfParams = { memoryKiB: 65536, iterations: 3, parallelism: 1 };
 /** Bounds applied to untrusted backups BEFORE running the KDF: floor = OWASP minimum, ceiling = DoS limit. */
 export const KDF_LIMITS = { minMemoryKiB: 19456, maxMemoryKiB: 262144, minIterations: 2, maxIterations: 10 } as const;
-export const MIN_PASSWORD_LENGTH = 12;
+export const MIN_PASSWORD_LENGTH = 8;
 const MAX_BACKUP_JSON_BYTES = 4096;
 
 export interface KeyBackupV1 {
