@@ -40,7 +40,7 @@ ETH cap per treasury: 0.001 ETH. See `deployments/4663.json`.
 Needs Node 22+, pnpm and Foundry.
 
 ```sh
-git clone --recurse-submodules https://github.com/<owner>/vaury && cd vaury
+git clone --recurse-submodules https://github.com/vaury/vaury && cd vaury
 
 # 1. local chain
 anvil --hardfork osaka --gas-limit 300000000 --code-size-limit 100000 --port 8546
