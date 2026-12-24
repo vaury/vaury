@@ -118,7 +118,7 @@
 .vl-footbrand img { border-radius: 5px; }
 
 /* CA chip inside the hero, under the call to action */
-.vl-heroca { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding: 9px 14px; background: rgba(26,7,6,.55); border: 1px solid var(--rule); font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--mist); backdrop-filter: blur(4px); }
+.vl-heroca { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 14px; padding: 9px 14px; background: rgba(26,7,6,.82); border: 1px solid var(--rule); font-family: "Jost", sans-serif; font-size: 12px; letter-spacing: .18em; text-transform: uppercase; color: var(--mist); backdrop-filter: blur(4px); }
 .vl-heroca .k { color: var(--stone); }
 .vl-heroca .ca { font: 500 13px/1 ui-monospace, "Cascadia Mono", Menlo, monospace; letter-spacing: 0; text-transform: none; color: var(--stone); background: transparent; border: 1px solid var(--rule); padding: 7px 12px; cursor: pointer; }
 .vl-heroca .ca.off { cursor: default; color: var(--mist); font-family: "Jost", sans-serif; letter-spacing: .14em; text-transform: uppercase; font-size: 11px; }

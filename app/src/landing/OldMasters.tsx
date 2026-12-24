@@ -507,7 +507,7 @@ const OM_CSS = `
 .om-root[data-phase="unveil"] .om-counter, .om-root[data-phase="landing"] .om-counter, .om-root[data-phase="exit"] .om-counter { opacity: 0; filter: blur(6px); transition: opacity 0.5s ease 0.1s, filter 0.5s ease 0.1s; pointer-events: none; }
 
 /* ---- the copy ------------------------------------------------------------- */
-.om-copy { position: absolute; left: 50%; top: 16.5%; transform: translateX(-50%); width: min(88vw, 760px); text-align: center; }
+.om-copy { z-index: 6; position: absolute; left: 50%; top: 16.5%; transform: translateX(-50%); width: min(88vw, 760px); text-align: center; }
 .om-tagline { margin: 0; font-family: var(--om-serif); font-style: italic; font-weight: 400; font-size: clamp(22px, 2.9vw, 42px); line-height: 1.15; letter-spacing: 0.005em; color: var(--om-text); text-shadow: 0 1px 24px var(--om-ground-c); }
 .om-tagline span { display: inline-block; opacity: 0; transform: translateY(14px); transition: opacity 0.8s ease calc(1.7s + var(--i) * 55ms), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) calc(1.7s + var(--i) * 55ms); }
 .om-root[data-phase="landing"] .om-tagline span, .om-root[data-phase="exit"] .om-tagline span, .om-root[data-phase="unveil"] .om-tagline span { opacity: 1; transform: none; }
