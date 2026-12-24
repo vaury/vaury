@@ -337,8 +337,8 @@ function AgentSpendForm({ busy, treasury, allowances, onSpend }: { busy: boolean
         <div><label htmlFor="st">Recipient</label><select id="st" value={to} onChange={(e) => setTo(e.target.value)}>{a.recipients.map((r) => <option key={r} value={r}>{short(r)}</option>)}</select></div>
         <div><label htmlFor="sv">Amount (ETH)</label><input id="sv" value={v} onChange={(e) => setV(e.target.value)} /></div>
       </div>
-      {g && <div className={`note ${g.verdict === 'allow' ? 'ok' : g.verdict === 'warn' ? 'warn' : 'bad'}`}>Guard: {g.verdict}. {g.reasons.filter((r: any) => r.level !== 'info').map((r: any) => r.message).join(' ')}</div>}
-      <button className="primary" disabled={busy || !/^[0-9]*\.?[0-9]+$/.test(v)}>Check with Guard and spend</button>
+      {g && <div className={`note ${g.verdict === 'allow' ? 'ok' : g.verdict === 'warn' ? 'warn' : 'bad'}`}>Guard: {g.verdict}. {g.verdict === 'deny' ? 'Nothing was sent. ' : ''}{g.reasons.filter((r: any) => r.level !== 'info').map((r: any) => r.message).join(' ')}</div>}
+      <button className="primary" disabled={busy || !/^[0-9]*\.?[0-9]+$/.test(v)}>{busy ? 'Waiting for your wallet…' : 'Check with Guard and spend'}</button>
     </form>
   );
 }
