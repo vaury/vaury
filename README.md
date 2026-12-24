@@ -4,7 +4,7 @@ A sealed ETH treasury for AI agents on Robinhood Chain.
 
 You own the treasury. Your agent gets an allowance with hard limits, and the contract refuses anything outside them. Moving money out as the owner needs two signatures: your normal wallet (ECDSA) and a post-quantum key (ML-DSA-44, FIPS 204) that the contract verifies on chain.
 
-Live: https://vaury.xyz
+Live: https://vaury.xyz · X: https://x.com/vaury_xyz
 
 ## What it does
 
