@@ -77,6 +77,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
         brand={<img src="/icon-512.png" alt="VAURY" width={40} height={40} style={{ display: "block", borderRadius: 9 }} /> as any}
         eyebrow="Treasury+ · Robinhood Chain"
         tagline="Your agent spends. You keep the keys."
+        navEnd={<Social x={sx} github={sg} />}
         nav={[{ label: 'Treasury+', href: '/app' }, { label: 'Docs', href: '/docs' }, { label: 'Security', href: '/security' }, { label: 'MCP', href: '/mcp' }]}
         labels={['ECDSA', 'ML-DSA-44']}
         asides={[

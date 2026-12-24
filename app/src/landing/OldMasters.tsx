@@ -118,6 +118,8 @@ interface OldMastersPreloaderProps {
   /** Beside the counter while it loads. */
   loadingLabel?: string
   cta?: OldMastersLink
+  /** Extra items at the right end of the nav (e.g. social icons). Stays visible on narrow screens. */
+  navEnd?: React.ReactNode
   /** Fired when the call to action is pressed. */
   onEnter?: () => void
   /** Fired once the landing is up. */
@@ -464,6 +466,9 @@ const OM_CSS = `
 .om-root[data-up="true"] .om-eyebrow { opacity: 1; }
 .om-navl, .om-navr { display: flex; gap: clamp(18px, 2.4vw, 36px); margin: 0; padding: 0; list-style: none; }
 .om-navr { justify-content: flex-end; }
+.om-navrw { display: flex; justify-content: flex-end; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+.om-navend { display: flex; align-items: center; opacity: 0; transition: opacity 0.7s ease 0.9s; }
+.om-root[data-up="true"] .om-navend { opacity: 1; }
 .om-navl li, .om-navr li { opacity: 0; transform: translateY(6px); transition: opacity 0.7s ease calc(0.5s + var(--i) * 70ms), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1) calc(0.5s + var(--i) * 70ms); }
 .om-root[data-up="true"] .om-navl li, .om-root[data-up="true"] .om-navr li { opacity: 1; transform: none; }
 .om-navl a, .om-navl button, .om-navr a, .om-navr button { position: relative; display: inline-block; padding: 6px 0; color: var(--om-text); opacity: 0.8; transition: opacity 0.3s ease; }
@@ -534,6 +539,7 @@ const OM_CSS = `
 @media (max-width: 639px) {
   .om-navl, .om-navr { display: none; }
   .om-top { grid-template-columns: 1fr; justify-items: center; }
+  .om-navrw { position: absolute; right: 18px; top: 0; height: 64px; }
   .om-pill { top: 86px; }
   .om-pill-l { left: 18px; }
   .om-pill-r { right: 18px; }
@@ -646,6 +652,7 @@ export function OldMastersPreloader({
   plate = "Pl. I",
   loadingLabel = "Loading",
   cta = { label: "Enter" },
+  navEnd,
   onEnter,
   onLoaded,
   onComplete,
@@ -1255,7 +1262,7 @@ export function OldMastersPreloader({
               </ul>
             </nav>
             <div className="om-brand">{brand}</div>
-            <nav aria-label="Primary, right">
+            <nav aria-label="Primary, right" className="om-navrw">
               <ul className="om-navr">
                 {rightNav.map((l, k) => (
                   <li key={k} style={{ "--i": k + leftNav.length } as React.CSSProperties}>
@@ -1263,6 +1270,7 @@ export function OldMastersPreloader({
                   </li>
                 ))}
               </ul>
+              {navEnd && <div className="om-navend">{navEnd}</div>}
             </nav>
           </header>
           <div className="om-rule" data-gap={eyebrow ? "true" : "false"} aria-hidden="true" />

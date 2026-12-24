@@ -7,7 +7,9 @@ import { Security } from './pages/Static.tsx';
 import { DocsPage } from './pages/Docs.tsx';
 import { AdminPage } from './pages/Admin.tsx';
 import { Landing } from './landing/Landing.tsx';
-import { WalletButton } from './ui.tsx';
+import { WalletButton, useAsync } from './ui.tsx';
+import { api } from './lib/api.ts';
+import { Social } from './landing/Social.tsx';
 
 const NAV: [string, string][] = [['/app', 'Treasury+'], ['/guard', 'Guard'], ['/sentinel', 'Sentinel'], ['/radar', 'Radar'], ['/mcp', 'MCP'], ['/trading', 'Paper trading'], ['/docs', 'Docs'], ['/security', 'Security']];
 
@@ -36,10 +38,16 @@ export function App() {
       <header className="top"><div className="wrap">
         <a className="brand" href="/" onClick={(e) => { e.preventDefault(); go('/'); }}><img src="/icon-512.png" alt="" width={28} height={28} />{APP_NAME}</a>
         <nav className="main">{NAV.map(([p, l]) => <a key={p} href={p} className={path.startsWith(p) ? 'on' : ''} onClick={(e) => { e.preventDefault(); go(p); }}>{l}</a>)}</nav>
+        <AppSocial />
         <WalletButton />
       </div></header>
       <main><div className="wrap">{page}</div></main>
       <footer className="foot"><div className="wrap">Chain {CHAIN_ID}{CHAIN_ID !== 4663 && ' (local test chain)'}. Experimental, unaudited. Times in UTC.</div></footer>
     </>
   );
+}
+
+function AppSocial() {
+  const site = useAsync<any>(() => api('/v1/site', { auth: false }), []);
+  return <Social className="app" x={site.data?.xUrl} github={site.data?.githubUrl} />;
 }
