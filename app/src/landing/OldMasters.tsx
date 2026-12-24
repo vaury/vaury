@@ -120,6 +120,8 @@ interface OldMastersPreloaderProps {
   cta?: OldMastersLink
   /** Extra items at the right end of the nav (e.g. social icons). Stays visible on narrow screens. */
   navEnd?: React.ReactNode
+  /** Extra content under the call to action (e.g. the token contract address). */
+  copyExtra?: React.ReactNode
   /** Fired when the call to action is pressed. */
   onEnter?: () => void
   /** Fired once the landing is up. */
@@ -511,6 +513,8 @@ const OM_CSS = `
 .om-root[data-phase="landing"] .om-tagline span, .om-root[data-phase="exit"] .om-tagline span, .om-root[data-phase="unveil"] .om-tagline span { opacity: 1; transform: none; }
 .om-root .om-cta { display: inline-block; margin-top: 26px; padding: 13px 30px 12px; border: 1px solid var(--om-text); color: var(--om-text); background: var(--om-ground-d); font-family: var(--om-ui); font-size: 11.5px; letter-spacing: 0.26em; text-transform: uppercase; font-weight: 500; opacity: 0; transform: translateY(10px) scale(0.98); transition: opacity 0.8s ease 2.2s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.2s, background-color 0.35s ease, color 0.35s ease; }
 .om-root[data-phase="landing"] .om-cta, .om-root[data-phase="exit"] .om-cta, .om-root[data-phase="unveil"] .om-cta { opacity: 1; transform: none; }
+.om-extra { margin-top: 18px; opacity: 0; transform: translateY(10px); transition: opacity 0.8s ease 2.5s, transform 0.9s cubic-bezier(0.16, 1, 0.3, 1) 2.5s; }
+.om-root[data-phase="landing"] .om-extra, .om-root[data-phase="exit"] .om-extra, .om-root[data-phase="unveil"] .om-extra { opacity: 1; transform: none; }
 .om-root .om-cta:hover { background: var(--om-text); color: var(--om-stage); }
 .om-ann { position: absolute; width: 58px; height: 30px; color: var(--om-text); opacity: 0; transform: scale(0.7); transform-origin: 0 0; transition: opacity 0.6s ease calc(2.3s + var(--i) * 160ms), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1) calc(2.3s + var(--i) * 160ms); }
 .om-root[data-phase="landing"] .om-ann, .om-root[data-phase="exit"] .om-ann { opacity: 1; transform: none; }
@@ -653,6 +657,7 @@ export function OldMastersPreloader({
   loadingLabel = "Loading",
   cta = { label: "Enter" },
   navEnd,
+  copyExtra,
   onEnter,
   onLoaded,
   onComplete,
@@ -1336,6 +1341,7 @@ export function OldMastersPreloader({
                   {cta.label}
                 </button>
               ))}
+            {copyExtra && <div className="om-extra">{copyExtra}</div>}
           </div>
 
           {annotations.map((a, k) => (

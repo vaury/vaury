@@ -88,6 +88,17 @@ export function Landing({ go }: { go: (p: string) => void }) {
         plate="Pl. IX"
         loadingLabel="Sealing"
         cta={{ label: 'Open Treasury+', href: '/app' }}
+        copyExtra={
+          <div className="vl-heroca">
+            <span className="k">$VAURY</span>
+            {ca ? (
+              <button type="button" className="ca" onClick={() => { navigator.clipboard?.writeText(ca); setCopied(true); setTimeout(() => setCopied(false), 1500); }} title="Copy contract address">
+                {copied ? 'Copied' : `${ca.slice(0, 6)}…${ca.slice(-4)}`}
+              </button>
+            ) : <span className="ca off">CA coming soon</span>}
+            {ca && site.data?.buyUrl && <a className="ca buy" href={site.data.buyUrl} target="_blank" rel="noopener noreferrer">Buy on Pons</a>}
+          </div> as any
+        }
         onEnter={() => go('/app')}
         onLoaded={() => setReady(true)}
         figures={[
