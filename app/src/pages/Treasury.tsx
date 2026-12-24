@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { getAddress, isAddress, parseEther, zeroAddress, type Address } from 'viem';
+import { getAddress, isAddress as isAddressStrict, parseEther, zeroAddress, type Address } from 'viem';
+const isAddress = (v: string) => isAddressStrict(v.trim(), { strict: false });
+const addr = (v: string) => getAddress(v.trim().toLowerCase());
 import { api } from '../lib/api.ts';
 import { APP_NAME } from '../lib/config.ts';
 import { downloadBackup, encryptAndStore, newKey, seedFor, MIN_PASSWORD_LENGTH } from '../lib/pq.ts';
@@ -270,14 +272,14 @@ function AllowanceForm({ busy, nextId, chainTime, onSubmit }: { busy: boolean; n
     <form className="stack" onSubmit={(e) => {
       e.preventDefault(); setErr('');
       try {
-        if (!isAddress(f.agent)) throw new Error('Agent must be a wallet address.');
-        const recips = f.recipients.split(/[\s,]+/).filter(Boolean);
-        if (!recips.length || recips.length > 8 || !recips.every((r) => isAddress(r))) throw new Error('Add 1 to 8 recipient addresses.');
+        if (!isAddress(f.agent)) throw new Error('Agent must be a full wallet address: 0x followed by 40 characters.');
+        const recips = f.recipients.split(/[\s,;]+/).map((r) => r.trim()).filter(Boolean);
+        if (!recips.length || recips.length > 8 || !recips.every((r) => isAddress(r))) throw new Error('Add 1 to 8 full recipient addresses (0x followed by 40 characters), one per line.');
         const maxPerTx = parseEther(f.maxPerTx), periodCap = parseEther(f.periodCap), totalCap = parseEther(f.totalCap);
         if (!(maxPerTx > 0n && maxPerTx <= periodCap && periodCap <= totalCap)) throw new Error('Limits must be: per transaction ≤ per period ≤ lifetime, and above zero.');
         const days = Number(f.days), hours = Number(f.periodHours);
         if (!(days > 0 && days <= 365) || !(hours > 0 && hours <= 8760)) throw new Error('Period must be up to 365 days, expiry 1 to 365 days.');
-        onSubmit({ allowanceId: BigInt(nextId), agent: getAddress(f.agent), asset: NATIVE, maxPerTx, periodCap, periodSeconds: BigInt(Math.round(hours * 3600)), totalCap, expiry: BigInt(chainTime + Math.round(days * 86400)), recipients: sortRecipients(recips) });
+        onSubmit({ allowanceId: BigInt(nextId), agent: addr(f.agent), asset: NATIVE, maxPerTx, periodCap, periodSeconds: BigInt(Math.round(hours * 3600)), totalCap, expiry: BigInt(chainTime + Math.round(days * 86400)), recipients: sortRecipients(recips.map(addr)) });
       } catch (e2) { setErr((e2 as Error).message); }
     }}>
       <div><label htmlFor="ag">Agent wallet</label><input id="ag" value={f.agent} onChange={set('agent')} placeholder="0x… the address your agent signs with" /></div>
@@ -299,7 +301,7 @@ function AllowanceForm({ busy, nextId, chainTime, onSubmit }: { busy: boolean; n
 function WithdrawForm({ busy, me, bal, onSubmit }: { busy: boolean; me: Address; bal: string; onSubmit: (to: Address, v: string) => void }) {
   const [to, setTo] = useState<string>(me); const [v, setV] = useState('');
   return (
-    <form className="stack" onSubmit={(e) => { e.preventDefault(); if (isAddress(to)) onSubmit(getAddress(to), v); }}>
+    <form className="stack" onSubmit={(e) => { e.preventDefault(); if (isAddress(to)) onSubmit(addr(to), v); }}>
       <div><label htmlFor="wt">Send to</label><input id="wt" value={to} onChange={(e) => setTo(e.target.value)} /></div>
       <div><label htmlFor="wv">Amount (ETH)</label><div className="row"><input id="wv" value={v} onChange={(e) => setV(e.target.value)} style={{ flex: 1 }} /><button type="button" onClick={() => setV((Number(BigInt(bal)) / 1e18).toString())}>Max</button></div></div>
       <button className="primary" disabled={busy || !isAddress(to) || !/^[0-9]*\.?[0-9]+$/.test(v)}>Sign and withdraw</button>
@@ -310,9 +312,9 @@ function WithdrawForm({ busy, me, bal, onSubmit }: { busy: boolean; me: Address;
 function GuardianForm({ busy, current, onSubmit }: { busy: boolean; current: Address; onSubmit: (g: Address) => void }) {
   const [g, setG] = useState(current === zeroAddress ? '' : current);
   return (
-    <form className="stack" onSubmit={(e) => { e.preventDefault(); onSubmit(g ? getAddress(g) : zeroAddress); }}>
+    <form className="stack" onSubmit={(e) => { e.preventDefault(); onSubmit(g.trim() ? addr(g) : zeroAddress); }}>
       <div><label htmlFor="gd">Guardian wallet (empty to remove)</label><input id="gd" value={g} onChange={(e) => setG(e.target.value)} placeholder="0x…" /></div>
-      <button className="primary" disabled={busy || (!!g && !isAddress(g))}>Sign and set guardian</button>
+      <button className="primary" disabled={busy || (!!g.trim() && !isAddress(g))}>Sign and set guardian</button>
     </form>
   );
 }

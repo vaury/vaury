@@ -84,4 +84,4 @@ export async function ownerOp(treasury: Address, seed: Uint8Array, input: OpInpu
 }
 
 export const sortRecipients = (rs: string[]) =>
-  [...new Set(rs.map((r) => getAddress(r.trim())))].sort((a, b) => (BigInt(a) < BigInt(b) ? -1 : 1));
+  [...new Set(rs.map((r) => getAddress(r.trim().toLowerCase())))].sort((a, b) => (BigInt(a) < BigInt(b) ? -1 : 1));
