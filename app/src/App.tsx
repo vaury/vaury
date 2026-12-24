@@ -34,7 +34,7 @@ export function App() {
   return (
     <>
       <header className="top"><div className="wrap">
-        <a className="brand" href="/" onClick={(e) => { e.preventDefault(); go('/'); }}>{APP_NAME}</a>
+        <a className="brand" href="/" onClick={(e) => { e.preventDefault(); go('/'); }}><img src="/icon-512.png" alt="" width={28} height={28} />{APP_NAME}</a>
         <nav className="main">{NAV.map(([p, l]) => <a key={p} href={p} className={path.startsWith(p) ? 'on' : ''} onClick={(e) => { e.preventDefault(); go(p); }}>{l}</a>)}</nav>
         <WalletButton />
       </div></header>

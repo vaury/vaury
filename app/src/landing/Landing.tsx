@@ -74,7 +74,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
         minLoadMs={1400}
         wordmark="Vaury"
         face="didone"
-        brand="V."
+        brand={<img src="/icon-512.png" alt="VAURY" width={40} height={40} style={{ display: "block", borderRadius: 9 }} /> as any}
         eyebrow="Treasury+ · Robinhood Chain"
         tagline="Your agent spends. You keep the keys."
         nav={[{ label: 'Treasury+', href: '/app' }, { label: 'Docs', href: '/docs' }, { label: 'Security', href: '/security' }, { label: 'MCP', href: '/mcp' }]}
@@ -288,7 +288,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
       </section>
 
       <footer className="vl-foot">
-        <span>Vaury · Chain {CHAIN_ID}{CHAIN_ID !== 4663 ? ' (local test chain)' : ''} · Built on the MIT QYRON contracts</span>
+        <span className="vl-footbrand"><img src="/icon-512.png" alt="" width={22} height={22} />Vaury · Chain {CHAIN_ID}{CHAIN_ID !== 4663 ? ' (local test chain)' : ''} · Built on the MIT QYRON contracts</span>
         <nav>
           <Social x={sx} github={sg} />
           <a href="/app" onClick={link('/app')}>Treasury+</a><a href="/guard" onClick={link('/guard')}>Guard</a><a href="/sentinel" onClick={link('/sentinel')}>Sentinel</a>

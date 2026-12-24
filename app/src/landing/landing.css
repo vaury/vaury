@@ -113,3 +113,6 @@
   .vl-why > div:last-child { border-bottom: 0; }
   .vl-faq > div, .vl-faq > div:nth-child(odd), .vl-faq > div:nth-child(even) { padding: 20px 0; border-right: 0; }
 }
+
+.vl-footbrand { display: inline-flex; align-items: center; gap: 10px; }
+.vl-footbrand img { border-radius: 5px; }
