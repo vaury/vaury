@@ -89,3 +89,27 @@
 
 .vl-seal .ca.buy { text-decoration: none; font-family: "Jost", sans-serif; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; }
 .vl-seal .ca.buy:hover { background: var(--stone); color: var(--stage); }
+
+.vl-lead { font-size: clamp(20px, 2vw, 26px); line-height: 1.45; color: #fbe9d6; max-width: 34ch; margin: 0 auto; font-style: italic; }
+.vl-why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.vl-why > div { padding: 28px 26px; border-right: 1px solid var(--rule); }
+.vl-why > div:last-child { border-right: 0; }
+.vl-why .n { display: block; font-family: "Cinzel", serif; font-size: 20px; letter-spacing: .05em; color: #f8eedc; margin-bottom: 10px; }
+.vl-why p { margin: 0; color: #f1dcc8; }
+.vl-example { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; color: #f1dcc8; }
+.vl-example li::before { content: "·"; color: var(--halo); margin-right: 10px; }
+.vl-example b { color: #fff3e2; font-weight: 600; }
+.vl-analogy { text-align: center; margin: 0 auto; max-width: 52ch; font-family: "Bodoni Moda", serif; font-style: italic; font-size: clamp(19px, 1.8vw, 24px); color: #f8eedc; }
+.vl-faq { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0; margin: 0; border-top: 1px solid var(--rule); }
+.vl-faq > div { padding: 24px 26px 24px 0; border-bottom: 1px solid var(--rule); }
+.vl-faq > div:nth-child(odd) { padding-right: 36px; border-right: 1px solid var(--rule); }
+.vl-faq > div:nth-child(even) { padding-left: 36px; }
+.vl-faq dt { font-family: "Cinzel", serif; font-size: 19px; letter-spacing: .03em; color: #f8eedc; margin-bottom: 8px; }
+.vl-faq dd { margin: 0; color: #f1dcc8; }
+.vl-note a { color: #fbe9d6; }
+@media (max-width: 860px) {
+  .vl-why, .vl-faq { grid-template-columns: 1fr; }
+  .vl-why > div { border-right: 0; border-bottom: 1px solid var(--rule); padding: 22px 0; }
+  .vl-why > div:last-child { border-bottom: 0; }
+  .vl-faq > div, .vl-faq > div:nth-child(odd), .vl-faq > div:nth-child(even) { padding: 20px 0; border-right: 0; }
+}

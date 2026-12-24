@@ -111,6 +111,29 @@ export function Landing({ go }: { go: (p: string) => void }) {
         <Social x={sx} github={sg} />
       </div>
 
+      <section className="vl-sky" style={{ ['--clouds' as any]: clouds(3), ['--fx' as any]: '50%' }}>
+        <div className="vl-sec">
+          <div style={{ textAlign: 'center' }}>
+            <h2 className="vl-title">Why Vaury</h2>
+            <p className="vl-lead">An agent that pays for things needs a wallet. Hand it yours, and one bad prompt, one bug or one leaked key can empty it.</p>
+          </div>
+          <div className="vl-why">
+            <div><span className="n">The problem</span><p>Today an agent either holds a full wallet, or it cannot pay at all. There is nothing in between that the chain itself enforces.</p></div>
+            <div><span className="n">The fix</span><p>Your ETH sits in a treasury you own. The agent gets a permission with hard limits. The contract refuses every payment outside them, whatever the agent tries.</p></div>
+            <div><span className="n">An example</span>
+              <ul className="vl-example">
+                <li>up to <b>0.0001 ETH</b> per payment</li>
+                <li>up to <b>0.0003 ETH</b> a day</li>
+                <li>up to <b>0.0005 ETH</b> in total</li>
+                <li>only to <b>2 addresses</b> you chose</li>
+                <li>for <b>7 days</b>, then it stops</li>
+              </ul>
+            </div>
+          </div>
+          <p className="vl-analogy">Think of it as a debit card for your agent: you set the limit, the contract holds the line, and you can cancel it at any moment.</p>
+        </div>
+      </section>
+
       <section className="vl-sky" style={{ ['--clouds' as any]: clouds(7), ['--fx' as any]: '72%' }}>
         <div className="vl-sec vl-split">
           <div className="vl-copy">
@@ -136,6 +159,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
               <li><Star /><span><b>Set a guardian.</b> A second wallet that can only freeze.</span></li>
               <li><Star /><span><b>Unfreeze.</b> Only the owner, only with both keys.</span></li>
             </ul>
+            <p style={{ marginTop: 18 }}>So a stolen wallet is not enough. To take your ETH, someone would also need your post-quantum key, which is made in your browser and never leaves your device.</p>
           </div>
           <div className="vl-fig"><div className="vl-rays" /><img src={S + 'hercules.webp'} alt="Marble Hercules" loading="lazy" /></div>
         </div>
@@ -238,6 +262,19 @@ export function Landing({ go }: { go: (p: string) => void }) {
               <li><Star /><span>The contracts cannot be changed. A defect cannot be patched in place. Use only amounts you can afford to lose.</span></li>
             </ul>
           </div>
+        </div>
+      </section>
+
+      <section className="vl-sky" style={{ ['--clouds' as any]: clouds(73), ['--fx' as any]: '50%' }}>
+        <div className="vl-sec">
+          <div><h2 className="vl-title">Questions</h2><Orn /></div>
+          <dl className="vl-faq">
+            <div><dt>What if my agent goes rogue?</dt><dd>It can only spend what is left of its allowance, and only to the addresses you listed. Freeze the treasury or revoke the allowance and it stops at once.</dd></div>
+            <div><dt>What if my wallet is stolen?</dt><dd>The thief still cannot withdraw or change any limit: those need your post-quantum key too. Freeze the treasury, then move the funds with both keys.</dd></div>
+            <div><dt>Can Vaury move my funds?</dt><dd>No. There is no admin key and no upgrade. Only you, with both signatures, or your agent, inside its limits, can move ETH.</dd></div>
+            <div><dt>What does it cost?</dt><dd>Vaury takes no fee. You pay Robinhood Chain gas. Creating a treasury costs more than a transfer because your key is stored on chain.</dd></div>
+          </dl>
+          <p className="vl-note">More answers in the <a href="/docs#faq" onClick={link('/docs')}>documentation</a>.</p>
         </div>
       </section>
 
