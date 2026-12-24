@@ -1,6 +1,6 @@
 // Guard: advisory policy check for an agent spend. It reads the chain, simulates the exact call and applies the
 // owner's off-chain policy. It cannot block a direct on-chain call; only the contract's allowance limits bind those.
-import { BaseError, ContractFunctionRevertedError, getAddress, isAddress, type Address } from 'viem';
+import { BaseError, ContractFunctionRevertedError, formatEther, getAddress, isAddress, type Address } from 'viem';
 import { z } from 'zod';
 import { db } from './db.ts';
 import { pub, readTreasury, TREASURY_ABI } from './chain.ts';
@@ -54,7 +54,7 @@ export async function evaluate(input: EvalInput, source: string) {
     if (!a.recipients.map((r) => r.toLowerCase()).includes(recipient.toLowerCase()))
       reasons.push({ level: 'deny', code: 'RECIPIENT_NOT_LISTED', message: 'The recipient is not on the allowance list.' });
     if (amount === 0n) reasons.push({ level: 'deny', code: 'ZERO_AMOUNT', message: 'Amount is zero.' });
-    if (amount > BigInt(a.spendable)) reasons.push({ level: 'deny', code: 'OVER_SPENDABLE', message: `Amount is above what the allowance can spend now (${a.spendable} wei).` });
+    if (amount > BigInt(a.spendable)) reasons.push({ level: 'deny', code: 'OVER_SPENDABLE', message: `Amount is above what the allowance can spend now (${formatEther(BigInt(a.spendable))} ETH).` });
 
     // the exact call, simulated against the latest block from the agent's address
     try {
@@ -62,7 +62,7 @@ export async function evaluate(input: EvalInput, source: string) {
       reasons.push({ level: 'info', code: 'SIMULATION_OK', message: 'The call passes on chain right now.' });
     } catch (e) {
       const rev = e instanceof BaseError ? (e.walk((x) => x instanceof ContractFunctionRevertedError) as ContractFunctionRevertedError | null) : null;
-      reasons.push({ level: 'deny', code: 'SIMULATION_REVERTS', message: `The contract would refuse it: ${rev?.data?.errorName ?? 'reverted'}.` });
+      reasons.push({ level: 'deny', code: 'SIMULATION_REVERTS', message: `The contract would refuse it: ${({ PerTxCapExceeded: 'above the per-transaction limit', PeriodCapExceeded: 'above the period limit', TotalCapExceeded: 'above the lifetime limit', BadRecipient: 'recipient not allowed', TreasuryFrozen: 'the treasury is frozen', AllowanceExpired: 'the allowance expired', AllowanceRevokedError: 'the allowance is revoked', InsufficientBalance: 'not enough ETH in the treasury', NotAgent: 'not the agent wallet' } as Record<string, string>)[rev?.data?.errorName ?? ''] ?? rev?.data?.errorName ?? 'reverted'}.` });
     }
   }
 
