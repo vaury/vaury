@@ -1,0 +1,12 @@
+{
+  "chainId": 4663,
+  "rpc": "https://rpc.mainnet.chain.robinhood.com",
+  "factory": "0x9e0f431a3fbafe0d09470c8fc3b5360f10ed2f11",
+  "verifier": "0x24D4bCd682dc47b081Cfe49281B7E6E6b5A53FD7",
+  "registry": "0x6985bF95a702CDc20e4D0C56cafA55d6B907D557",
+  "helper": "0x5d1320aC816ca838a3326cF2F2e3ABcd3a31c8Ad",
+  "ethCap": "1000000000000000",
+  "deployBlock": 145493190,
+  "tx": "0x9535278be1b2e2da61fdb7fbc8668114d1a0a25a6dfc003427523dc73b28f87d",
+  "deployer": "0x8fCbD7b97535238901dBa861C2CDf201062a0fdE"
+}
