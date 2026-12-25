@@ -1,0 +1,11 @@
+{
+  "chainId": 57073,
+  "deployBlock": 64706171,
+  "deployer": "0x8fCbD7b97535238901dBa861C2CDf201062a0fdE",
+  "ethCap": 1000000000000000,
+  "factory": "0x6Cb9f7e30E37BE72c9B510cF5e98390090d75645",
+  "helper": "0x9E0F431A3FbAfe0D09470C8fc3b5360f10ED2F11",
+  "registry": "0xD8f565925e52Fc841625cFd8554C0668c4d99166",
+  "rpc": "https://rpc-gel.inkonchain.com",
+  "verifier": "0xa48A87fdb22361563e7eDa1d7F12214bFD869AA1"
+}
