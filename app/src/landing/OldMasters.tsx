@@ -161,7 +161,7 @@ const SERIF_FAMILY = '"Bodoni Moda", "Didot", "Bodoni 72", "Playfair Display", "
 
 const TONES = {
   noir: { stage: "#0e0c0a", ground: "#050403", text: "#efe6d6", muted: "#9a917f", accent: "#d9b25c", word: "#f1e9d8", rule: "#4a4336", glow: "#ffd98a", highlight: "#f4ecdc" },
-  carmine: { stage: "#7a1511", ground: "#1a0706", text: "#f6ead6", muted: "#dba79d", accent: "#f6ead6", word: "#f8eedc", rule: "#b2463c", glow: "#ffdcb0", highlight: "#f0b08f" },
+  carmine: { stage: "#3f1a9b", ground: "#0d0720", text: "#efeaff", muted: "#b5a3ee", accent: "#efeaff", word: "#f3efff", rule: "#7c4dff", glow: "#d9caff", highlight: "#b89cff" },
   vellum: { stage: "#e8ddc6", ground: "#d9ccb0", text: "#221c16", muted: "#7a6d58", accent: "#8e2b1d", word: "#1f1913", rule: "#c7b58f", glow: "#fff6e0", highlight: "#ffffff" },
 }
 

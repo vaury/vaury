@@ -61,9 +61,9 @@ export function Landing({ go }: { go: (p: string) => void }) {
         <filter id="vl-duo" colorInterpolationFilters="sRGB">
           <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0.2126 0.7152 0.0722 0 0 0 0 0 1 0" />
           <feComponentTransfer>
-            <feFuncR type="table" tableValues="0.102 0.941" />
-            <feFuncG type="table" tableValues="0.027 0.690" />
-            <feFuncB type="table" tableValues="0.024 0.561" />
+            <feFuncR type="table" tableValues="0.051 0.788" />
+            <feFuncG type="table" tableValues="0.027 0.706" />
+            <feFuncB type="table" tableValues="0.125 1.000" />
           </feComponentTransfer>
         </filter>
       </svg>
@@ -282,7 +282,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
       <section className="vl-sky" style={{ ['--clouds' as any]: clouds(71), ['--fx' as any]: '50%' }}>
         <div className="vl-sec vl-end">
           <h2 className="vl-title">Keep the Keys</h2>
-          <p style={{ color: "#f1dcc8", maxWidth: '52ch', margin: '0 auto 18px' }}>Give your agent capital without giving it your wallet. Experimental and unaudited: deposits are capped, so start small.</p>
+          <p style={{ color: "#e4dcff", maxWidth: '52ch', margin: '0 auto 18px' }}>Give your agent capital without giving it your wallet. Experimental and unaudited: deposits are capped, so start small.</p>
           <div><a className="vl-btn" href="/app" onClick={link('/app')}>Open Treasury+</a><a className="vl-btn ghost" href="/security" onClick={link('/security')}>Security model</a></div>
           <div style={{ marginTop: 28 }}><Social className="big" x={sx} github={sg} /></div>
         </div>
