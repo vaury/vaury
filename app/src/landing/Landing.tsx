@@ -77,7 +77,16 @@ export function Landing({ go }: { go: (p: string) => void }) {
         brand={<img src="/icon-512.png" alt="VAURY" width={40} height={40} style={{ display: "block", borderRadius: 9 }} /> as any}
         eyebrow="Treasury+ · Robinhood Chain"
         tagline="Your agent spends. You keep the keys."
-        navEnd={<Social x={sx} github={sg} />}
+        navEnd={
+          <div className="vl-navend">
+            {ca ? (
+              <button type="button" className="vl-navca" onClick={() => { navigator.clipboard?.writeText(ca); setCopied(true); setTimeout(() => setCopied(false), 1500); }} title="Copy $VAURY contract address">
+                <span className="k">CA</span><span className="v">{copied ? 'Copied' : `${ca.slice(0, 6)}…${ca.slice(-4)}`}</span>
+              </button>
+            ) : <span className="vl-navca off"><span className="k">CA</span><span className="v">Soon</span></span>}
+            <Social x={sx} github={sg} />
+          </div> as any
+        }
         nav={[{ label: 'Treasury+', href: '/app' }, { label: 'Docs', href: '/docs' }, { label: 'Security', href: '/security' }, { label: 'MCP', href: '/mcp' }]}
         labels={['ECDSA', 'ML-DSA-44']}
         asides={[
@@ -88,17 +97,6 @@ export function Landing({ go }: { go: (p: string) => void }) {
         plate="Pl. IX"
         loadingLabel="Sealing"
         cta={{ label: 'Open Treasury+', href: '/app' }}
-        copyExtra={
-          <div className="vl-heroca">
-            <span className="k">$VAURY</span>
-            {ca ? (
-              <button type="button" className="ca" onClick={() => { navigator.clipboard?.writeText(ca); setCopied(true); setTimeout(() => setCopied(false), 1500); }} title="Copy contract address">
-                {copied ? 'Copied' : `${ca.slice(0, 6)}…${ca.slice(-4)}`}
-              </button>
-            ) : <span className="ca off">CA coming soon</span>}
-            {ca && site.data?.buyUrl && <a className="ca buy" href={site.data.buyUrl} target="_blank" rel="noopener noreferrer">Buy on Pons</a>}
-          </div> as any
-        }
         onEnter={() => go('/app')}
         onLoaded={() => setReady(true)}
         figures={[
