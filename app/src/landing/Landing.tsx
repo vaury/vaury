@@ -77,16 +77,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
         brand={<img src="/icon-512.png" alt="VAURY" width={40} height={40} style={{ display: "block", borderRadius: 9 }} /> as any}
         eyebrow="Treasury+ · Robinhood Chain"
         tagline="Your agent spends. You keep the keys."
-        navEnd={
-          <div className="vl-navend">
-            {ca ? (
-              <button type="button" className="vl-navca" onClick={() => { navigator.clipboard?.writeText(ca); setCopied(true); setTimeout(() => setCopied(false), 1500); }} title="Copy $VAURY contract address">
-                <span className="k">CA</span><span className="v">{copied ? 'Copied' : `${ca.slice(0, 6)}…${ca.slice(-4)}`}</span>
-              </button>
-            ) : <span className="vl-navca off"><span className="k">CA</span><span className="v">Soon</span></span>}
-            <Social x={sx} github={sg} />
-          </div> as any
-        }
+        navEnd={<Social x={sx} github={sg} />}
         nav={[{ label: 'Treasury+', href: '/app' }, { label: 'Docs', href: '/docs' }, { label: 'Security', href: '/security' }, { label: 'MCP', href: '/mcp' }]}
         labels={['ECDSA', 'ML-DSA-44']}
         asides={[
@@ -105,10 +96,10 @@ export function Landing({ go }: { go: (p: string) => void }) {
           { src: S + 'flowers.webp', alt: 'A marble figure holding flowers', x: 88, y: 100, h: 100, depth: 0.75, flip: true, phone: false },
         ]}
         backdrop={S + 'david.webp'}
-        height="100svh"
+        height="calc(100svh - 56px)"
       />
 
-      <div className="vl-seal">
+      <div className={`vl-seal${ready ? " on" : ""}`}>
         <span className="k">$VAURY</span>
         {ca ? (
           <button type="button" className="ca" onClick={() => { navigator.clipboard?.writeText(ca); setCopied(true); setTimeout(() => setCopied(false), 1500); }} title="Copy contract address">
@@ -117,7 +108,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
         ) : <span className="ca off">CA coming soon</span>}
         {ca && site.data?.buyUrl && <a className="ca buy" href={site.data.buyUrl} target="_blank" rel="noopener noreferrer">Buy on Pons</a>}
         <span className="sep" aria-hidden="true" />
-        <span className="k">Experimental · unaudited</span>
+        <span className="k exp">Experimental · unaudited</span>
         <Social x={sx} github={sg} />
       </div>
 

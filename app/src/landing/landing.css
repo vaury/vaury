@@ -137,3 +137,8 @@ button.vl-navca:hover .k { color: var(--stage); }
 .om-root { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
 .om-root img, .om-root svg { pointer-events: none; -webkit-user-drag: none; }
 .om-root a, .om-root button { -webkit-user-select: none; user-select: none; }
+
+/* CA bar sits at the bottom of the first screen */
+.vl-seal { box-sizing: border-box; height: 56px; padding-top: 0; padding-bottom: 0; flex-wrap: nowrap; opacity: 0; transition: opacity .6s ease; }
+.vl-seal.on { opacity: 1; }
+@media (max-width: 640px) { .vl-seal { gap: 12px; padding: 0 14px; letter-spacing: .12em; } .vl-seal .sep, .vl-seal .exp { display: none; } }
