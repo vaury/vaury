@@ -55,7 +55,7 @@ contract TreasuryPlusTest is TreasuryBase {
 
     // =============================================================== factory
 
-    function test_factory_refuses_every_chain_but_local_and_robinhood() public {
+    function test_factory_refuses_unsupported_chains() public {
         uint256[4] memory ids = [uint256(1), 8453, 42161, 11155111];
         for (uint256 i; i < ids.length; ++i) {
             vm.chainId(ids[i]);
@@ -64,10 +64,10 @@ contract TreasuryPlusTest is TreasuryBase {
         }
     }
 
-    /// On 4663 only the pinned Phase 7 verifier and registry are accepted (the positive path runs on a read-only
-    /// mainnet fork: TreasuryMainnetFork.t.sol). Local dependencies are refused.
-    function test_factory_on_robinhood_requires_pinned_dependencies() public {
-        vm.chainId(4663);
+    /// On Ink only VAURY's pinned verifier and registry are accepted (the positive path is the live deployment,
+    /// deployments/57073.json). Local dependencies are refused.
+    function test_factory_on_ink_requires_pinned_dependencies() public {
+        vm.chainId(57073);
         vm.expectRevert(TFactory.InvalidDependency.selector);
         new TFactory(IMLDSAVerifier(address(verifier)), registry, 0.001 ether, 0);
         assertEq(tf.MAINNET_MAX_ETH_CAP(), 0.001 ether);

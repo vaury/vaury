@@ -12,7 +12,7 @@ Solidity contracts behind **VAURY**, an ETH treasury for AI agents on **Ink** (c
 | `src/` | V1 Quantum Vault contracts from upstream and `QyronKeyRegistry` (used by Treasury+) |
 | `src/vendor/fireblocks-mldsa/` | Vendored Fireblocks `MLDSA44Verifier` @ `cca262b` (MIT, **unaudited upstream**), byte-identical; see `PROVENANCE.md` |
 | `helpers/` | Upstream Keccak helper bytecode (`f1600_170.hex`) |
-| `script/DeployInk.s.sol` | Deploys helper, verifier, registry and the Treasury+ factory on Ink in one run |
+| `script/DeployInk.s.sol` | Deploys helper, verifier, registry and the Treasury+ factory on Ink in one run (the only deploy script) |
 | `test/` | Unit, fuzz, invariant, gas and fork tests |
 
 ## Treasury+ authority model
@@ -37,7 +37,7 @@ There is no admin, upgrade, `delegatecall`, `selfdestruct`, token approval, arbi
 
 - Deployed at block 64706171; data in `../deployments/57073.json`. Explorer: https://explorer.inkonchain.com
 - The factory pins the verifier and registry by address and code hash, caps each treasury at 0.001 ETH and is ETH only (`maxTokenCap = 0`).
-- On Ink the factory refuses any other verifier or registry. It also still carries the upstream Robinhood Chain (4663) branch, which VAURY no longer uses.
+- On Ink the factory refuses any other verifier or registry. Its source also keeps one upstream branch for chain 4663 from the original QYRON code; VAURY does not use it, and the source is left exactly as deployed so it can be verified.
 
 Check the factory yourself:
 
@@ -53,7 +53,7 @@ Requirements: Foundry >= 1.10.
 ```sh
 git submodule update --init
 forge build
-forge test                    # 158 pass; 2 upstream mainnet-fork tests skip without QYRON_FORK_RPC
+forge test                    # 133 pass
 ```
 
 Compiler settings (`foundry.toml`): solc 0.8.30, EVM `osaka`, `via_ir`, optimizer 10,000 runs. Ink executes Osaka opcodes, including `CLZ` (checked with `eth_call`).
