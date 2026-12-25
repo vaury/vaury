@@ -42,7 +42,7 @@ export function App() {
         <WalletButton />
       </div></header>
       <main><div className="wrap">{page}</div></main>
-      <footer className="foot"><div className="wrap">Chain {CHAIN_ID}{CHAIN_ID !== 4663 && ' (local test chain)'}. Experimental, unaudited. Times in UTC.</div></footer>
+      <footer className="foot"><div className="wrap">Chain {CHAIN_ID}{CHAIN_ID !== 57073 && ' (local test chain)'}. Experimental, unaudited. Times in UTC.</div></footer>
     </>
   );
 }

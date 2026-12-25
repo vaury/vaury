@@ -4,7 +4,7 @@ export function Home({ go }: { go: (p: string) => void }) {
   return (
     <div className="stack">
       <h1 style={{ fontSize: '2.4rem', maxWidth: '20ch' }}>Your agent spends. You keep the keys.</h1>
-      <p className="lede">{APP_NAME} gives an AI agent a bounded ETH allowance on Robinhood Chain. Withdrawals and limit changes need two signatures checked on chain: your wallet (ECDSA) and a post-quantum key (ML-DSA-44) that stays on your device.</p>
+      <p className="lede">{APP_NAME} gives an AI agent a bounded ETH allowance on Ink. Withdrawals and limit changes need two signatures checked on chain: your wallet (ECDSA) and a post-quantum key (ML-DSA-44) that stays on your device.</p>
       <div className="row"><button className="primary" onClick={() => go('/app')}>Open Treasury+</button><button onClick={() => go('/security')}>Read the security model</button></div>
       <div className="grid g3" style={{ marginTop: 18 }}>
         {[

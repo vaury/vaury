@@ -1,6 +1,6 @@
 # VAURY
 
-A sealed ETH treasury for AI agents on Robinhood Chain.
+A sealed ETH treasury for AI agents on Ink.
 
 You own the treasury. Your agent gets an allowance with hard limits, and the contract refuses anything outside them. Moving money out as the owner needs two signatures: your normal wallet (ECDSA) and a post-quantum key (ML-DSA-44, FIPS 204) that the contract verifies on chain.
 
@@ -17,16 +17,16 @@ Live: https://vaury.xyz · X: https://x.com/vaury_xyz
 - **Radar**: public index of treasuries and events.
 - **MCP**: agents connect over JSON-RPC at `/mcp` with a scoped API key.
 
-## Contracts (Robinhood Chain, 4663)
+## Contracts (Ink, 57073)
 
 | Contract | Address |
 | --- | --- |
-| Treasury+ factory | `0x9e0f431a3fbafe0d09470c8fc3b5360f10ed2f11` |
-| ML-DSA-44 verifier | `0x24D4bCd682dc47b081Cfe49281B7E6E6b5A53FD7` |
-| Key registry | `0x6985bF95a702CDc20e4D0C56cafA55d6B907D557` |
-| Verifier helper | `0x5d1320aC816ca838a3326cF2F2e3ABcd3a31c8Ad` |
+| Treasury+ factory | `0x6Cb9f7e30E37BE72c9B510cF5e98390090d75645` |
+| ML-DSA-44 verifier | `0xa48A87fdb22361563e7eDa1d7F12214bFD869AA1` |
+| Key registry | `0xD8f565925e52Fc841625cFd8554C0668c4d99166` |
+| Verifier helper | `0x9E0F431A3FbAfe0D09470C8fc3b5360f10ED2F11` |
 
-ETH cap per treasury: 0.001 ETH. See `deployments/4663.json`.
+ETH cap per treasury: 0.001 ETH. See `deployments/57073.json`. Explorer: https://explorer.inkonchain.com
 
 ## Repository
 

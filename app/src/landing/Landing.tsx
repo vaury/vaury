@@ -75,7 +75,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
         wordmark="Vaury"
         face="didone"
         brand={<img src="/icon-512.png" alt="VAURY" width={40} height={40} style={{ display: "block", borderRadius: 9 }} /> as any}
-        eyebrow="Treasury+ · Robinhood Chain"
+        eyebrow="Treasury+ · Ink"
         tagline="Your agent spends. You keep the keys."
         navEnd={<Social x={sx} github={sg} />}
         nav={[{ label: 'Treasury+', href: '/app' }, { label: 'Docs', href: '/docs' }, { label: 'Security', href: '/security' }, { label: 'MCP', href: '/mcp' }]}
@@ -106,7 +106,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
             {copied ? 'Copied' : `${ca.slice(0, 6)}…${ca.slice(-4)}`}
           </button>
         ) : <span className="ca off">CA coming soon</span>}
-        {ca && site.data?.buyUrl && <a className="ca buy" href={site.data.buyUrl} target="_blank" rel="noopener noreferrer">Buy on Pons</a>}
+        {ca && site.data?.buyUrl && <a className="ca buy" href={site.data.buyUrl} target="_blank" rel="noopener noreferrer">Buy on Hookit</a>}
         <span className="sep" aria-hidden="true" />
         <span className="k exp">Experimental · unaudited</span>
         <Social x={sx} github={sg} />
@@ -140,7 +140,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
           <div className="vl-copy">
             <h2 className="vl-title">Defining the Treasury</h2>
             <Orn />
-            <p>Vaury Treasury+ is a small contract on Robinhood Chain that holds ETH for an AI agent. You create it from your wallet, you deposit into it, and you decide exactly what the agent may spend.</p>
+            <p>Vaury Treasury+ is a small contract on Ink that holds ETH for an AI agent. You create it from your wallet, you deposit into it, and you decide exactly what the agent may spend.</p>
             <p>The agent never holds your keys. It holds a permission: an amount, a period, a list of recipients and a date it ends. The contract refuses everything outside it.</p>
             <p className="mute">Each treasury is deployed by its owner through the factory. There is no shared pool and no admin key.</p>
           </div>
@@ -245,10 +245,10 @@ export function Landing({ go }: { go: (p: string) => void }) {
       <section className="vl-sky" style={{ ['--clouds' as any]: clouds(67), ['--fx' as any]: '40%' }}>
         <div className="vl-sec vl-split">
           <div className="vl-copy">
-            <h2 className="vl-title">Live on Robinhood Chain</h2>
+            <h2 className="vl-title">Live on Ink</h2>
             <Orn />
             <dl className="vl-facts">
-              <dt>Network</dt><dd>{CHAIN_ID === 4663 ? 'Robinhood Chain mainnet' : 'Local test chain'}</dd>
+              <dt>Network</dt><dd>{CHAIN_ID === 57073 ? 'Ink mainnet' : 'Local test chain'}</dd>
               <dt>Chain ID</dt><dd>{CHAIN_ID}</dd>
               <dt>Asset</dt><dd>Native ETH</dd>
               <dt>Deposit cap</dt><dd>{ETH_CAP_LABEL} per treasury</dd>
@@ -273,7 +273,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
             <div><dt>What if my agent goes rogue?</dt><dd>It can only spend what is left of its allowance, and only to the addresses you listed. Freeze the treasury or revoke the allowance and it stops at once.</dd></div>
             <div><dt>What if my wallet is stolen?</dt><dd>The thief still cannot withdraw or change any limit: those need your post-quantum key too. Freeze the treasury, then move the funds with both keys.</dd></div>
             <div><dt>Can Vaury move my funds?</dt><dd>No. There is no admin key and no upgrade. Only you, with both signatures, or your agent, inside its limits, can move ETH.</dd></div>
-            <div><dt>What does it cost?</dt><dd>Vaury takes no fee. You pay Robinhood Chain gas. Creating a treasury costs more than a transfer because your key is stored on chain.</dd></div>
+            <div><dt>What does it cost?</dt><dd>Vaury takes no fee. You pay Ink gas. Creating a treasury costs more than a transfer because your key is stored on chain.</dd></div>
           </dl>
           <p className="vl-note">More answers in the <a href="/docs#faq" onClick={link('/docs')}>documentation</a>.</p>
         </div>
@@ -289,7 +289,7 @@ export function Landing({ go }: { go: (p: string) => void }) {
       </section>
 
       <footer className="vl-foot">
-        <span className="vl-footbrand"><img src="/icon-512.png" alt="" width={22} height={22} />Vaury · Chain {CHAIN_ID}{CHAIN_ID !== 4663 ? ' (local test chain)' : ''} · Built on the MIT QYRON contracts</span>
+        <span className="vl-footbrand"><img src="/icon-512.png" alt="" width={22} height={22} />Vaury · Chain {CHAIN_ID}{CHAIN_ID !== 57073 ? ' (local test chain)' : ''} · Built on the MIT QYRON contracts</span>
         <nav>
           <Social x={sx} github={sg} />
           <a href="/app" onClick={link('/app')}>Treasury+</a><a href="/guard" onClick={link('/guard')}>Guard</a><a href="/sentinel" onClick={link('/sentinel')}>Sentinel</a>

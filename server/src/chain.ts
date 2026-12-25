@@ -4,7 +4,7 @@ import { factoryArtifact, treasuryArtifact } from './artifacts.ts';
 
 export const chain = defineChain({
   id: config.chainId,
-  name: config.chainId === 4663 ? 'Robinhood Chain' : 'Local',
+  name: config.chainId === 57073 ? 'Ink' : 'Local',
   nativeCurrency: { name: 'Ether', symbol: 'ETH', decimals: 18 },
   rpcUrls: { default: { http: [config.rpc] } },
 });

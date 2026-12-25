@@ -13,6 +13,7 @@ import {IMLDSAVerifier} from "../vendor/fireblocks-mldsa/IMLDSAVerifier.sol";
 ///         - Robinhood Chain (4663): ONLY the Phase 7 verifier and registry, pinned by address AND code hash (QF-28),
 ///           ETH only (maxTokenCap must be 0, so addAsset can never succeed) and a per-treasury ETH balance cap of at
 ///           most MAINNET_MAX_ETH_CAP. Raising either needs a new, reviewed factory version.
+///         - Ink (57073): same rules, pinned to VAURY's own verifier and registry on Ink.
 ///         Every other chain is refused. Deploying on 4663 additionally needs explicit operator approval
 ///         (script/DeployTreasuryPlus.s.sol). No owner, setters, upgrade, fee or recovery path.
 contract QuantumTreasuryPlusFactory {
@@ -26,6 +27,13 @@ contract QuantumTreasuryPlusFactory {
     bytes32 internal constant MAINNET_VERIFIER_CODEHASH = 0xef0f1e3bc1bc2007290bace64f125dc9e0501c460bfc461ff27dfd84f24b204e;
     address internal constant MAINNET_REGISTRY = 0x6985bF95a702CDc20e4D0C56cafA55d6B907D557;
     bytes32 internal constant MAINNET_REGISTRY_CODEHASH = 0x187edbf49548ee4967484a6c2cf44642f3b2d9b1d0a761c0cb34f5d2f02eab50;
+    // Ink (57073): VAURY's own verifier and registry, deployed by script/DeployInk.s.sol right before this factory,
+    // pinned by address AND code hash the same way (deployments/57073.json).
+    uint256 internal constant INK_CHAIN_ID = 57073;
+    address internal constant INK_VERIFIER = 0xa48A87fdb22361563e7eDa1d7F12214bFD869AA1;
+    bytes32 internal constant INK_VERIFIER_CODEHASH = 0x0ee0ef37bbcba2762149b837130c100c91d453b96f973a79be83da74fe854658;
+    address internal constant INK_REGISTRY = 0xD8f565925e52Fc841625cFd8554C0668c4d99166;
+    bytes32 internal constant INK_REGISTRY_CODEHASH = 0x8551c1e91bdf7657ac0213bf2fde3331b23f947d9a6e0709cd70e69c146215bc;
 
     IMLDSAVerifier public immutable verifier;
     QyronKeyRegistry public immutable registry;
@@ -49,6 +57,12 @@ contract QuantumTreasuryPlusFactory {
             if (
                 address(verifier_) != MAINNET_VERIFIER || address(verifier_).codehash != MAINNET_VERIFIER_CODEHASH
                     || address(registry_) != MAINNET_REGISTRY || address(registry_).codehash != MAINNET_REGISTRY_CODEHASH
+            ) revert InvalidDependency();
+            if (ethCap_ > MAINNET_MAX_ETH_CAP || maxTokenCap_ != 0) revert MainnetLimitExceeded();
+        } else if (block.chainid == INK_CHAIN_ID) {
+            if (
+                address(verifier_) != INK_VERIFIER || address(verifier_).codehash != INK_VERIFIER_CODEHASH
+                    || address(registry_) != INK_REGISTRY || address(registry_).codehash != INK_REGISTRY_CODEHASH
             ) revert InvalidDependency();
             if (ethCap_ > MAINNET_MAX_ETH_CAP || maxTokenCap_ != 0) revert MainnetLimitExceeded();
         } else if (block.chainid != LOCAL_CHAIN_ID) {

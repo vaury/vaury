@@ -15,7 +15,7 @@ export type Site = z.infer<typeof siteSchema>;
 
 export function getSite(): Site & { buyUrl: string } {
   const s = { tokenCa: kvGet('site.tokenCa') ?? '', xUrl: kvGet('site.xUrl') ?? '', githubUrl: kvGet('site.githubUrl') ?? '' };
-  return { ...s, buyUrl: s.tokenCa ? `https://ponsfamily.com/launchpad/${s.tokenCa}` : '' };
+  return { ...s, buyUrl: s.tokenCa ? `https://hookit.fun/token/${s.tokenCa}` : '' };
 }
 export function setSite(by: string, s: Site) {
   kvSet('site.tokenCa', s.tokenCa ? getAddress(s.tokenCa) : '');

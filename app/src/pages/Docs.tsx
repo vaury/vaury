@@ -30,10 +30,10 @@ export function DocsPage() {
       </aside>
       <article className="doc-body">
         <h1>Vaury documentation</h1>
-        <p className="lede">How Treasury+ works, how to give an agent bounded access to ETH, and how to connect it. Network: {CHAIN_ID === 4663 ? 'Robinhood Chain mainnet' : 'local test chain'} (chain ID {CHAIN_ID}).</p>
+        <p className="lede">How Treasury+ works, how to give an agent bounded access to ETH, and how to connect it. Network: {CHAIN_ID === 57073 ? 'Ink mainnet' : 'local test chain'} (chain ID {CHAIN_ID}).</p>
 
         <Sec id="overview" title="Overview">
-          <p>Vaury is an ETH treasury for AI agents on Robinhood Chain. You own the treasury. An agent gets a permission to spend from it, with limits written into the contract. Your owner actions need two signatures: your wallet (ECDSA) and a post-quantum key (ML-DSA-44) that stays in your browser.</p>
+          <p>Vaury is an ETH treasury for AI agents on Ink. You own the treasury. An agent gets a permission to spend from it, with limits written into the contract. Your owner actions need two signatures: your wallet (ECDSA) and a post-quantum key (ML-DSA-44) that stays in your browser.</p>
           <table className="doc-table"><thead><tr><th>Part</th><th>Where it runs</th><th>What it can do</th></tr></thead><tbody>
             <tr><td>Treasury+ contract</td><td>On chain</td><td>Holds the ETH and enforces every limit. The only thing that binds an agent.</td></tr>
             <tr><td>Web app</td><td>Your browser</td><td>Creates keys, signs owner actions, sends your transactions. Keys never leave the tab.</td></tr>
@@ -100,7 +100,7 @@ export function DocsPage() {
         <Sec id="agents" title="Spending as an agent">
           <p>An agent is any wallet named in an allowance. It calls the treasury directly:</p>
           <Code>{`cast send <treasury> "agentSpend(uint256,address,uint256)" <allowanceId> <recipient> <amountWei> \\
-  --rpc-url ${CHAIN_ID === 4663 ? 'https://rpc.mainnet.chain.robinhood.com' : RPC} --account <agent-keystore>`}</Code>
+  --rpc-url ${CHAIN_ID === 57073 ? 'https://rpc-gel.inkonchain.com' : RPC} --account <agent-keystore>`}</Code>
           <p>Check first with <code>spendable(allowanceId)</code> and the recipient list. A call outside the limits reverts and nothing is sent. Size each allowance for the case where the agent key leaks.</p>
           <Code>{`cast call <treasury> "spendable(uint256)(uint256)" 0
 cast call <treasury> "getAllowance(uint256)" 0
