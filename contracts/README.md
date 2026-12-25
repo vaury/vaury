@@ -1,6 +1,6 @@
-# qyron-contracts
+# vaury-contracts
 
-Solidity contracts behind **QYRON — The Sealed Layer for AI Agents** on Robinhood Chain (chain ID 4663).
+Solidity contracts behind **VAURY**, an ETH treasury for AI agents on **Ink** (chain ID 57073). Forked from the MIT-licensed QYRON contracts; the ML-DSA-44 verifier is the vendored Fireblocks `MLDSA44Verifier`.
 
 > **Experimental. Unaudited. Not independently reviewed.** These contracts hold real ETH on mainnet under small immutable caps. Use only amounts you can afford to lose. Nothing here is "quantum-proof".
 
@@ -8,14 +8,12 @@ Solidity contracts behind **QYRON — The Sealed Layer for AI Agents** on Robinh
 
 | Path | Contents |
 |---|---|
-| `src/v2/` | **Treasury+** (live, ETH only): `QuantumTreasuryPlus`, `QuantumTreasuryPlusFactory`, `QyronTreasuryAuth`, and `QuantumTreasuryPlusRestrictedFactory` (deployed for restricted acceptance testing only) |
-| `src/` | **V1 Quantum Vault**: `QuantumVault`, `QuantumVaultFactory` (restricted), `QuantumVaultPublicFactory` (capped), `QyronWithdrawalAuth`, `QyronKeyRegistry` |
+| `src/v2/` | **Treasury+** (live, ETH only): `QuantumTreasuryPlus`, `QuantumTreasuryPlusFactory`, `QyronTreasuryAuth` |
+| `src/` | V1 Quantum Vault contracts from upstream and `QyronKeyRegistry` (used by Treasury+) |
 | `src/vendor/fireblocks-mldsa/` | Vendored Fireblocks `MLDSA44Verifier` @ `cca262b` (MIT, **unaudited upstream**), byte-identical; see `PROVENANCE.md` |
 | `helpers/` | Upstream Keccak helper bytecode (`f1600_170.hex`) |
-| `script/` | Foundry deployment scripts with built-in safety gates. Comments refer to QYRON's internal release records, which are not published |
-| `test/` | Unit, fuzz, invariant, gas and mainnet-fork tests. The fixtures are deterministic test vectors from [`qyron-crypto`](../qyron-crypto) |
-| `abi/` | ABIs of the deployed and public contracts |
-| `deployments/4663.json` | Mainnet addresses, code hashes and source-verification status |
+| `script/DeployInk.s.sol` | Deploys helper, verifier, registry and the Treasury+ factory on Ink in one run |
+| `test/` | Unit, fuzz, invariant, gas and fork tests |
 
 ## Treasury+ authority model
 
@@ -26,53 +24,45 @@ Solidity contracts behind **QYRON — The Sealed Layer for AI Agents** on Robinh
 | `freeze` | guardian transaction | can only freeze |
 | `agentSpend` | agent transaction | ECDSA only, inside a dual-signed allowance: per-transaction cap, period cap, lifetime cap, expiry, 1–8 allow-listed recipients |
 
-There is no admin, upgrade, `delegatecall`, `selfdestruct`, token approval, arbitrary-call or recovery path. On chain 4663 the factory is ETH-only (`maxTokenCap = 0`), with an immutable **0.001 ETH normal-deposit balance cap** per Treasury. The cap is not a loss cap: ETH can be force-sent above it, and it does not limit what a compromised or rewriting wallet can move from the owner's own account.
+There is no admin, upgrade, `delegatecall`, `selfdestruct`, token approval, arbitrary-call or recovery path. On Ink the factory is ETH-only (`maxTokenCap = 0`), with an immutable **0.001 ETH normal-deposit balance cap** per Treasury. The cap is not a loss cap: ETH can be force-sent above it, and it does not limit what a compromised or rewriting wallet can move from the owner's own account.
 
-## Mainnet deployments (chain 4663)
+## Mainnet deployments (Ink, chain 57073)
 
-| Contract | Address | Source verification |
-|---|---|---|
-| QuantumTreasuryPlusFactory (public) | `0x687bcE08D66BF18Ad3D5C288995e4DA1df9b1FF1` | Sourcify creation + runtime **exact match** (match ID 62278777); Blockscout display not confirmed |
-| QuantumTreasuryPlusRestrictedFactory (acceptance only; one immutable test owner) | `0x121787317304bEc2E4Bd8474B660769D04589383` | Sourcify creation + runtime **exact match** (match ID 62243810); Blockscout display not confirmed |
-| MLDSA44Verifier | `0x24D4bCd682dc47b081Cfe49281B7E6E6b5A53FD7` | Blockscout exact match, operator-reported |
-| QyronKeyRegistry | `0x6985bF95a702CDc20e4D0C56cafA55d6B907D557` | Blockscout exact match, operator-reported |
-| Keccak helper | `0x5d1320aC816ca838a3326cF2F2e3ABcd3a31c8Ad` | code hash pinned by the verifier |
-| QuantumVaultFactory (V1, restricted) | `0x08F5D05C0bf4CE0939564e5AA35c8b827fF514c4` | Blockscout exact match, operator-reported |
-| QuantumVaultPublicFactory (V1, 0.001 ETH cap) | `0x9BB63728f90c486F52a82E83fb19A0390F896D53` | Blockscout exact match, operator-reported |
+| Contract | Address |
+|---|---|
+| QuantumTreasuryPlusFactory | `0x6Cb9f7e30E37BE72c9B510cF5e98390090d75645` |
+| MLDSA44Verifier | `0xa48A87fdb22361563e7eDa1d7F12214bFD869AA1` |
+| QyronKeyRegistry | `0xD8f565925e52Fc841625cFd8554C0668c4d99166` |
+| Keccak helper | `0x9E0F431A3FbAfe0D09470C8fc3b5360f10ED2F11` |
 
-- Code hashes and deployment data are in `deployments/4663.json`.
-- "Operator-reported" means the result was recorded from the explorer UI and was not re-checked for this export.
-- Treasuries created by the factory are not separately verified.
-- The sources in this repository are byte-identical to the standard-JSON inputs recorded for verification of both Treasury+ factories, the V1 factory and the V1 public factory.
-- On 2026-12-23, every pinned code hash was re-checked against on-chain code.
+- Deployed at block 64706171; data in `../deployments/57073.json`. Explorer: https://explorer.inkonchain.com
+- The factory pins the verifier and registry by address and code hash, caps each treasury at 0.001 ETH and is ETH only (`maxTokenCap = 0`).
+- On Ink the factory refuses any other verifier or registry. It also still carries the upstream Robinhood Chain (4663) branch, which VAURY no longer uses.
 
-You can check any deployment yourself:
+Check the factory yourself:
 
 ```sh
-cast code 0x687bcE08D66BF18Ad3D5C288995e4DA1df9b1FF1 --rpc-url https://rpc.mainnet.chain.robinhood.com | cast keccak
-# expect 0x15639b470103cab3c6416a16ac88d75a81eac58d7effe2574d84ea231771dd0b
+cast call 0x6Cb9f7e30E37BE72c9B510cF5e98390090d75645 "verifier()(address)" --rpc-url https://rpc-gel.inkonchain.com
+cast call 0x6Cb9f7e30E37BE72c9B510cF5e98390090d75645 "ethCap()(uint256)" --rpc-url https://rpc-gel.inkonchain.com
 ```
 
 ## Build and test
 
-Requirements: Foundry ≥ 1.10.
+Requirements: Foundry >= 1.10.
 
 ```sh
-git submodule update --init   # forge-std v1.17.0 @ f3dae6e6
+git submodule update --init
 forge build
-forge test                    # 158 pass; 2 mainnet-fork tests skip without QYRON_FORK_RPC
-QYRON_FORK_RPC=https://rpc.mainnet.chain.robinhood.com forge test --match-contract TreasuryMainnetFork
+forge test                    # 158 pass; 2 upstream mainnet-fork tests skip without QYRON_FORK_RPC
 ```
 
-Compiler settings (`foundry.toml`): solc 0.8.30, EVM `osaka`, `via_ir`, optimizer 10,000 runs. Robinhood Chain (ArbOS) executes Osaka opcodes, including `CLZ`.
-
-The deployment scripts refuse to broadcast on chain 4663 unless several explicit environment gates are set. They never read private keys from files; pass a signer through Foundry's `--account`, `--ledger` or similar flags.
+Compiler settings (`foundry.toml`): solc 0.8.30, EVM `osaka`, `via_ir`, optimizer 10,000 runs. Ink executes Osaka opcodes, including `CLZ` (checked with `eth_call`).
 
 ## Security
 
 - Nothing here has been audited.
 - The upstream verifier is unaudited, and its Keccak helper core bytecode is not reproducible from source (an upstream disclosure); its code hash is pinned.
-- Report vulnerabilities privately; see [SECURITY.md](https://github.com/Qyron-Post-Quantum/.github/blob/main/SECURITY.md).
+- Report vulnerabilities privately; open a private security advisory on github.com/vaury/vaury.
 - Never include real private keys in a report.
 
 ## License
